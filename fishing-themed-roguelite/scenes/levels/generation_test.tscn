@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://blxer8ba7njtb"]
+
+[ext_resource type="Script" uid="uid://44h87gm3tjxq" path="res://scripts/other/GameLoop.cs" id="1_e5t4k"]
+[ext_resource type="Script" uid="uid://ccpk3u5pfg21w" path="res://scripts/other/Player.cs" id="2_7lxnj"]
+[ext_resource type="Texture2D" uid="uid://b5qac3myl80no" path="res://icon.svg" id="3_jvgt8"]
+[ext_resource type="Script" uid="uid://fw2big824358" path="res://scripts/ui/HealthComponent.cs" id="5_s0gaj"]
+[ext_resource type="Script" uid="uid://cckihks8io8uw" path="res://scripts/generation/DungeonGenerator.cs" id="6_e5t4k"]
+[ext_resource type="PackedScene" uid="uid://dxpu37s0hwbp6" path="res://scenes/hud.tscn" id="6_hf84w"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g34oh"]
+radius = 32.0
+height = 64.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_17ir4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_jvgt8")
+}],
+"loop": 1,
+"name": &"Sample",
+"speed": 5.0
+}]
+
+[node name="GameLoop" type="Node2D" unique_id=1384273413]
+script = ExtResource("1_e5t4k")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=203150093]
+position = Vector2(600, 500)
+motion_mode = 1
+script = ExtResource("2_7lxnj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1954386223]
+shape = SubResource("CapsuleShape2D_g34oh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=2127198327]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_17ir4")
+animation = &"Sample"
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1630947544]
+zoom = Vector2(0.8, 0.8)
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1562913277]
+script = ExtResource("5_s0gaj")
+
+[node name="HUD" parent="." unique_id=1636802346 instance=ExtResource("6_hf84w")]
+
+[node name="DungeonGenerator" type="Node2D" parent="." unique_id=538518525 node_paths=PackedStringArray("PlayerNode")]
+script = ExtResource("6_e5t4k")
+PlayerNode = NodePath("../Player")
