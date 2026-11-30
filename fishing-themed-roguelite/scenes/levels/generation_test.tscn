@@ -49,3 +49,4 @@ script = ExtResource("5_s0gaj")
 [node name="DungeonGenerator" type="Node2D" parent="." unique_id=538518525 node_paths=PackedStringArray("PlayerNode")]
 script = ExtResource("6_e5t4k")
 PlayerNode = NodePath("../Player")
+RoomCount = 8
