@@ -2,9 +2,9 @@
 
 [ext_resource type="Theme" uid="uid://qaii8ct3eg7t" path="res://resources/menu_theme.tres" id="1_ekxnf"]
 [ext_resource type="PackedScene" uid="uid://8tcx4gphxpa5" path="res://user_interface/buttons/play_button.tscn" id="2_bqqt6"]
-[ext_resource type="Script" uid="uid://c8jhkjbtm73ad" path="res://user_interface/menus/MainMenu.cs" id="2_wu84c"]
+[ext_resource type="Script" uid="uid://c8jhkjbtm73ad" path="res://scripts/ui/MainMenu.cs" id="2_wu84c"]
 
-[node name="MainMenu" type="Control" unique_id=305687297 node_paths=PackedStringArray("PlayButton", "QuitButton")]
+[node name="MainMenu" type="Control" unique_id=305687297]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,8 +13,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_ekxnf")
 script = ExtResource("2_wu84c")
-PlayButton = NodePath("MarginContainer/HBoxContainer/VBoxContainer/PlayButton")
-QuitButton = NodePath("MarginContainer/HBoxContainer/VBoxContainer/QuitButton")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=899153469]
 layout_mode = 0
@@ -54,3 +52,7 @@ text = "QUIT"
 
 [node name="CenterContainer" type="CenterContainer" parent="MarginContainer/HBoxContainer" unique_id=1923470243]
 layout_mode = 2
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/PlayButton" to="." method="OnPlayButtonPressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/QuitButton" to="." method="OnQuitButtonPressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/QuitButton" to="MarginContainer/HBoxContainer/VBoxContainer/QuitButton" method="OnPressed"]

@@ -43,10 +43,7 @@ public partial class PauseMenu : CanvasLayer
     private void OnQuitToMainMenuButtonPressed()
     {
         TogglePause();
-        if (!SceneChanger.Instance.ChangeScene(SceneId.MainMenu))
-        {
-            SceneChanger.Instance.LogError("Failed to load MainMenu.");
-        }
+        GetTree().ChangeSceneToFile("res://scenes/main_menu.tscn");
     }
 
     private void OnQuitButtonPressed()

@@ -67,9 +67,12 @@ public partial class GameLoop : Node2D
 
     private void ReturnToHub()
     {
-        if (!SceneChanger.Instance.ChangeScene(SceneId.GameScreen))
+        Error result = GetTree().ChangeSceneToFile(
+            "res://scenes/game_screen.tscn");
+
+        if (result != Error.Ok)
         {
-            SceneChanger.Instance.LogError("Failed to load GameScreen.");
+            GD.PushError($"Could not return to hub: {result}");
         }
     }
 

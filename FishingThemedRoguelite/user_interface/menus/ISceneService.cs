@@ -1,15 +1,8 @@
 using Godot;
 
-public enum SceneId
-{
-    MainMenu,
-    GameScreen,
-    Area1
-}
-
 public interface ISceneService
 {
-    bool ChangeScene(SceneId sceneId);
+    bool ChangeScene(PackedScene targetScene);
     void Quit();
     void LogError(string message);
 }

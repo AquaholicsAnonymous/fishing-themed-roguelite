@@ -38,17 +38,7 @@ public partial class AreaSelectScreen : CanvasLayer
 
     private void OnLevelSelected(int levelNum)
     {
-        if (Enum.TryParse<SceneId>($"Area{levelNum}", out SceneId targetScene))
-        {
-            if (!SceneChanger.Instance.ChangeScene(targetScene))
-            {
-                SceneChanger.Instance.LogError($"Failed to load {targetScene}.");
-            }
-        }
-        else
-        {
-            SceneChanger.Instance.LogError($"Area{levelNum} does not exist in SceneId.");
-        }
+        GetTree().ChangeSceneToFile($"res://scenes/levels/area{levelNum}.tscn");
     }
 
     public override void _Input(InputEvent @event)
