@@ -1,30 +1,48 @@
 using Godot;
 using System;
 
-public partial class MainMenu : Control, ISceneService
+public partial class MainMenu : Control
 {
+    [Export]
+    public PackedScene GameplayScene { get; set; }
+
+    [Export]
+    public Button PlayButton { get; set; }
+
+    [Export]
+    public Button QuitButton { get; set; }
+    
     private MainMenuLogic _logic;
 
     public override void _Ready()
     {
-        _logic = new MainMenuLogic(this);
+        _logic = new MainMenuLogic(SceneChanger.Instance);
+
+        if (PlayButton != null)
+        {
+            PlayButton.Pressed += _logic.Play;
+        }
+        else
+        {
+            SceneChanger.Instance?.LogError("PlayButton is missing on MainMenu.");
+        }
+
+        if (QuitButton != null)
+        {
+            QuitButton.Pressed += _logic.Quit;
+        }
     }
 
-    private void OnPlayButtonPressed() => _logic.Play();
-    private void OnQuitButtonPressed() => _logic.Quit();
-
-    public bool ChangeSceneToFile(string path)
+    public override void _ExitTree()
     {
-        return GetTree().ChangeSceneToFile(path) == Error.Ok;
-    }
+        if (PlayButton != null && _logic != null)
+        {
+            PlayButton.Pressed -= _logic.Play;
+        }
 
-    public void Quit()
-    {
-        GetTree().Quit();
-    }
-
-    public void LogError(string message)
-    {
-        GD.PrintErr(message);
+        if (PlayButton != null && _logic != null)
+        {
+            QuitButton.Pressed -= _logic.Quit;
+        }
     }
 }

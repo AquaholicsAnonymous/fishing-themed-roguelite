@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Fishing-themed Roguelite"
-run/main_scene="res://scenes/main_menu.tscn"
+run/main_scene="uid://lal7mifx14re"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -21,7 +21,7 @@ PauseMenu="*uid://btutm7w5c2c0q"
 LevelManager="*uid://cgp4we41xuuny"
 GameStatsManager="*uid://dqm7031wgyjha"
 UpgradesManager="*uid://3ciojui2v5s2"
-SceneChanger="*uid://bnc1s72hl4473"
+SceneChanger="*uid://def0lvtlehnm3"
 
 [display]
 

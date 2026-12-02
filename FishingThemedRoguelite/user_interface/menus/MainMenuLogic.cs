@@ -1,7 +1,8 @@
+using Godot;
+
 public class MainMenuLogic
 {
     private readonly ISceneService _sceneService;
-    public const string GameScenePath = "res://scenes/game_screen.tscn";
 
     public MainMenuLogic(ISceneService sceneService)
     {
@@ -10,10 +11,9 @@ public class MainMenuLogic
 
     public void Play()
     {
-        bool success = _sceneService.ChangeSceneToFile(GameScenePath);
-        if (!success)
+        if (!_sceneService.ChangeScene(SceneId.GameScreen))
         {
-            _sceneService.LogError($"Failed to change scene to {GameScenePath}");
+            _sceneService.LogError($"Failed to change scene to {SceneId.GameScreen}.");
         }
     }
 

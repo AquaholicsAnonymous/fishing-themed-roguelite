@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://def0lvtlehnm3"]
+
+[ext_resource type="Script" uid="uid://bnc1s72hl4473" path="res://global-managers/SceneChanger.cs" id="1_vbiu8"]
+[ext_resource type="PackedScene" uid="uid://lal7mifx14re" path="res://user_interface/menus/main_menu.tscn" id="2_54hrq"]
+[ext_resource type="PackedScene" uid="uid://d04iphpirleet" path="res://scenes/locations/game_screen.tscn" id="3_bu2uo"]
+[ext_resource type="PackedScene" uid="uid://t38v3k8ndprp" path="res://scenes/levels/area1.tscn" id="4_bu2uo"]
+
+[node name="SceneChanger" type="Node" unique_id=1774298674]
+script = ExtResource("1_vbiu8")
+MainMenuScene = ExtResource("2_54hrq")
+GameScreenScene = ExtResource("3_bu2uo")
+Area1Scene = ExtResource("4_bu2uo")

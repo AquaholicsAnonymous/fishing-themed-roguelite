@@ -7,22 +7,13 @@ public class MainMenuLogicTests
     private class FakeSceneService : ISceneService
     {
         public bool ShouldSucceed { get; set; } = true;
-        public string? LastSceneLoaded
-        {
-            get; private set;
-        }
-        public string? LastErrorLogged
-        {
-            get; private set;
-        }
-        public bool DidQuit
-        {
-            get; private set;
-        }
+        public SceneId? LastSceneLoaded { get; private set; }
+        public string? LastErrorLogged { get; private set; }
+        public bool DidQuit { get; private set; }
 
-        public bool ChangeSceneToFile(string path)
+        public bool ChangeScene(SceneId sceneId)
         {
-            LastSceneLoaded = path;
+            LastSceneLoaded = sceneId;
             return ShouldSucceed;
         }
 
@@ -38,7 +29,7 @@ public class MainMenuLogicTests
 
         logic.Play();
 
-        Assert.Equal("res://scenes/game_screen.tscn", fakeService.LastSceneLoaded);
+        Assert.Equal(SceneId.GameScreen, fakeService.LastSceneLoaded);
         Assert.Null(fakeService.LastErrorLogged);
     }
 
