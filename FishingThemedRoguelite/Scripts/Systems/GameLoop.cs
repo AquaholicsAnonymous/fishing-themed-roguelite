@@ -1,4 +1,9 @@
+using FishingThemedRoguelite.Components;
+using FishingThemedRoguelite.UI;
+using FishingThemedRoguelite.Entities;
 using Godot;
+
+namespace FishingThemedRoguelite.Systems;
 
 public partial class GameLoop : Node2D
 {
@@ -41,13 +46,8 @@ public partial class GameLoop : Node2D
         }
 
         _damageCooldownRemaining = DamageCooldown;
-        _health.CurrentHealth = CalculateRemainingHealth(
+        _health.CurrentHealth = HealthComponent.CalculateRemainingHealth(
             _health.CurrentHealth, amount);
-    }
-
-    public static int CalculateRemainingHealth(int health, int damage)
-    {
-        return Mathf.Max(0, health - Mathf.Max(0, damage));
     }
 
     private void OnHealthChanged(int newHealth, int oldHealth)

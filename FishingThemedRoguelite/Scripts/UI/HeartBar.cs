@@ -1,6 +1,8 @@
 using Godot;
 using System;
 
+namespace FishingThemedRoguelite.UI;
+
 public partial class HeartBar : HBoxContainer
 {
     [Export] private Texture2D _heartFull;

@@ -1,6 +1,9 @@
+using FishingThemedRoguelite.Autoloads;
 using Godot;
 using System;
 using System.Collections.Generic;
+
+namespace FishingThemedRoguelite.UI;
 
 public partial class UpgradeShop : Control
 {
@@ -77,7 +80,7 @@ public partial class UpgradeShop : Control
 
     public override void _Input(InputEvent @event)
     {
-        if (Visible && !GetTree().Paused && @event.IsActionPressed("pause"))
+        if (Visible && !GetTree().Paused && @event.IsActionPressed("ui_cancel"))
         {
             CloseMenu();
             GetViewport().SetInputAsHandled();

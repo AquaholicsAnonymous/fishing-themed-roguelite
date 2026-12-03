@@ -1,6 +1,8 @@
 using Godot;
 using System;
 
+namespace FishingThemedRoguelite.Components;
+
 public partial class HealthComponent : Node
 {
     [Signal]
@@ -20,5 +22,10 @@ public partial class HealthComponent : Node
             _currentHealth = value;
             EmitSignal(SignalName.OnHealthChanged, _currentHealth, oldHealth);
         }
+    }
+
+    public static int CalculateRemainingHealth(int health, int damage)
+    {
+        return Mathf.Max(0, health - Mathf.Max(0, damage));
     }
 }

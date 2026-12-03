@@ -1,4 +1,7 @@
+using FishingThemedRoguelite.Systems;
 using Godot;
+
+namespace FishingThemedRoguelite.Entities;
 
 public partial class Enemy : CharacterBody2D
 {

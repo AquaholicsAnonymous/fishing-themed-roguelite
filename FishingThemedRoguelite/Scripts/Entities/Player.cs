@@ -1,6 +1,8 @@
 using Godot;
 using System;
 
+namespace FishingThemedRoguelite.Entities;
+
 public partial class Player : CharacterBody2D
 {
     public const float Speed = 300.0f;

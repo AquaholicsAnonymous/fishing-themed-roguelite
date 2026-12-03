@@ -1,6 +1,8 @@
 using Godot;
 using System;
 
+namespace FishingThemedRoguelite.UI;
+
 [GlobalClass]
 public partial class AnimatedTextureButton : TextureButton
 {
@@ -28,7 +30,7 @@ public partial class AnimatedTextureButton : TextureButton
 
     private void OnButtonPress()
     {
-        if (_animationTween != null && GodotObject.IsInstanceValid(_animationTween))
+        if (GodotObject.IsInstanceValid(_animationTween))
         {
             _animationTween.Kill();
         }
@@ -45,7 +47,7 @@ public partial class AnimatedTextureButton : TextureButton
             return;
         }
 
-        if (_animationTween != null && GodotObject.IsInstanceValid(_animationTween))
+        if (GodotObject.IsInstanceValid(_animationTween))
         {
             _animationTween.Kill();
         }
@@ -56,7 +58,7 @@ public partial class AnimatedTextureButton : TextureButton
 
     private void OnButtonUnHover()
     {
-        if (_animationTween != null && GodotObject.IsInstanceValid(_animationTween))
+        if (GodotObject.IsInstanceValid(_animationTween))
         {
             _animationTween.Kill();
         }

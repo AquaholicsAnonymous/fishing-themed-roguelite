@@ -1,5 +1,8 @@
+using FishingThemedRoguelite.Autoloads;
 using Godot;
 using System;
+
+namespace FishingThemedRoguelite.UI;
 
 public partial class Hud : CanvasLayer
 {

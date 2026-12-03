@@ -1,6 +1,8 @@
 using Godot;
 using System;
 
+namespace FishingThemedRoguelite.Autoloads;
+
 public partial class GameStatsManager : Node
 {
     public static GameStatsManager Instance

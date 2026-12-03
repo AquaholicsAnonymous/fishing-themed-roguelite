@@ -1,5 +1,8 @@
+using FishingThemedRoguelite.Entities;
 using Godot;
 using System;
+
+namespace FishingThemedRoguelite.UI;
 
 public partial class InteractableMenuZone : Area2D
 {

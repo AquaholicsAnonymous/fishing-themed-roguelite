@@ -1,6 +1,8 @@
 using Godot;
 using System;
 
+namespace FishingThemedRoguelite.UI;
+
 public partial class PauseMenu : CanvasLayer
 {
     public override void _Ready()

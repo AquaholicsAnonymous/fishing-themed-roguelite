@@ -2,6 +2,8 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
+namespace FishingThemedRoguelite.Autoloads;
+
 public partial class LevelManager : Node
 {
     public static LevelManager Instance
