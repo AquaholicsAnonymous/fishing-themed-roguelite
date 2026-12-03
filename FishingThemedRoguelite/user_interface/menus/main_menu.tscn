@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://lal7mifx14re"]
 
-[ext_resource type="Theme" uid="uid://qaii8ct3eg7t" path="res://resources/menu_theme.tres" id="1_ekxnf"]
-[ext_resource type="PackedScene" uid="uid://8tcx4gphxpa5" path="res://user_interface/buttons/play_button.tscn" id="2_bqqt6"]
-[ext_resource type="Script" uid="uid://c8jhkjbtm73ad" path="res://scripts/ui/MainMenu.cs" id="2_wu84c"]
+[ext_resource type="Theme" uid="uid://qaii8ct3eg7t" path="res://resources/menu_theme.tres" id="1_0jtef"]
+[ext_resource type="Script" uid="uid://c8jhkjbtm73ad" path="res://user_interface/menus/MainMenu.cs" id="2_qjgfg"]
+[ext_resource type="PackedScene" uid="uid://8tcx4gphxpa5" path="res://user_interface/buttons/play_button.tscn" id="3_u835e"]
 
 [node name="MainMenu" type="Control" unique_id=305687297]
 layout_mode = 3
@@ -11,8 +11,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_ekxnf")
-script = ExtResource("2_wu84c")
+theme = ExtResource("1_0jtef")
+script = ExtResource("2_qjgfg")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=899153469]
 layout_mode = 0
@@ -34,18 +34,18 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 120
 text = "TITLE"
 
-[node name="PlayButton" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=790950651 instance=ExtResource("2_bqqt6")]
+[node name="PlayButton" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=790950651 instance=ExtResource("3_u835e")]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "PLAY
 "
 
-[node name="SettingsButton" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=527454004 instance=ExtResource("2_bqqt6")]
+[node name="SettingsButton" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=527454004 instance=ExtResource("3_u835e")]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "SETTINGS"
 
-[node name="QuitButton" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=600818633 instance=ExtResource("2_bqqt6")]
+[node name="QuitButton" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=600818633 instance=ExtResource("3_u835e")]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "QUIT"

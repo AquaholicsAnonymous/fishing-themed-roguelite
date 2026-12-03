@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://btutm7w5c2c0q"]
 
-[ext_resource type="Script" uid="uid://bvx2tosm0fr7g" path="res://scripts/ui/PauseMenu.cs" id="1_n87rw"]
+[ext_resource type="Script" uid="uid://bvx2tosm0fr7g" path="res://user_interface/menus/PauseMenu.cs" id="1_n87rw"]
 [ext_resource type="Theme" uid="uid://qaii8ct3eg7t" path="res://resources/menu_theme.tres" id="2_myx47"]
 [ext_resource type="FontFile" uid="uid://diagb2ubotdml" path="res://assets/fonts/IMFellDWPicaSC-Regular.ttf" id="3_kukqi"]
 

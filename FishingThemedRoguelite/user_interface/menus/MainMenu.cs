@@ -1,30 +1,15 @@
 using Godot;
 using System;
 
-public partial class MainMenu : Control, ISceneService
+public partial class MainMenu : Control
 {
-    private MainMenuLogic _logic;
-
-    public override void _Ready()
+    private void OnPlayButtonPressed()
     {
-        _logic = new MainMenuLogic(this);
+        GetTree().ChangeSceneToFile("uid://d04iphpirleet");
     }
 
-    private void OnPlayButtonPressed() => _logic.Play();
-    private void OnQuitButtonPressed() => _logic.Quit();
-
-    public bool ChangeSceneToFile(string path)
-    {
-        return GetTree().ChangeSceneToFile(path) == Error.Ok;
-    }
-
-    public void Quit()
+    public void OnQuitButtonPressed()
     {
         GetTree().Quit();
-    }
-
-    public void LogError(string message)
-    {
-        GD.PrintErr(message);
     }
 }

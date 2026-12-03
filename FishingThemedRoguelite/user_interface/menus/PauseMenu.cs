@@ -43,7 +43,7 @@ public partial class PauseMenu : CanvasLayer
     private void OnQuitToMainMenuButtonPressed()
     {
         TogglePause();
-        GetTree().ChangeSceneToFile("res://scenes/main_menu.tscn");
+        GetTree().ChangeSceneToFile("uid://lal7mifx14re");
     }
 
     private void OnQuitButtonPressed()

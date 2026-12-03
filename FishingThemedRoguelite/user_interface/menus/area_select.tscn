@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://dxkrwvo1vdgmf"]
 
-[ext_resource type="Script" uid="uid://b7ap6ntg73aae" path="res://scripts/ui/AreaSelectScreen.cs" id="1_rxcrm"]
+[ext_resource type="Script" uid="uid://b7ap6ntg73aae" path="res://user_interface/menus/AreaSelectScreen.cs" id="1_rxcrm"]
+[ext_resource type="PackedScene" uid="uid://t38v3k8ndprp" path="res://scenes/levels/area1.tscn" id="2_4chvw"]
 [ext_resource type="Texture2D" uid="uid://ejaaptu0lgwa" path="res://assets/ui/Level-Select-Normal.png" id="2_f32nn"]
 [ext_resource type="Texture2D" uid="uid://cyu0xceulfiiq" path="res://assets/ui/Level-Select-Pressed.png" id="3_07uk4"]
 [ext_resource type="Texture2D" uid="uid://dejbk8110sl3p" path="res://assets/ui/Level-Select-Disabled.png" id="4_sky72"]
-[ext_resource type="Script" uid="uid://b4f7w5gvtm500" path="res://scripts/ui/AnimatedTextureButton.cs" id="5_76256"]
+[ext_resource type="Script" uid="uid://b4f7w5gvtm500" path="res://user_interface/buttons/AnimatedTextureButton.cs" id="5_76256"]
 [ext_resource type="FontFile" uid="uid://diagb2ubotdml" path="res://assets/fonts/IMFellDWPicaSC-Regular.ttf" id="6_f32nn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_07uk4"]
@@ -23,6 +24,7 @@ corner_radius_bottom_left = 10
 script = ExtResource("1_rxcrm")
 ButtonContainer = NodePath("VBoxContainer/HBoxContainer")
 BackButton = NodePath("VBoxContainer/Back")
+LevelScenes = Array[PackedScene]([ExtResource("2_4chvw")])
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=855436992]
 offset_right = 1152.0

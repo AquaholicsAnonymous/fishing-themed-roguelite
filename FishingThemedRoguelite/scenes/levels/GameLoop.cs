@@ -67,8 +67,7 @@ public partial class GameLoop : Node2D
 
     private void ReturnToHub()
     {
-        Error result = GetTree().ChangeSceneToFile(
-            "res://scenes/game_screen.tscn");
+        Error result = GetTree().ChangeSceneToFile("uid://d04iphpirleet");
 
         if (result != Error.Ok)
         {

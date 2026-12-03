@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://d04iphpirleet"]
 
-[ext_resource type="Script" uid="uid://fw2big824358" path="res://scripts/ui/HealthComponent.cs" id="1_t5odh"]
-[ext_resource type="Script" uid="uid://ccpk3u5pfg21w" path="res://scripts/other/Player.cs" id="2_3uriw"]
+[ext_resource type="Script" uid="uid://fw2big824358" path="res://character/HealthComponent.cs" id="1_hmjqm"]
+[ext_resource type="Script" uid="uid://ccpk3u5pfg21w" path="res://character/player/Player.cs" id="2_ivwmh"]
 [ext_resource type="Texture2D" uid="uid://b5qac3myl80no" path="res://icon.svg" id="3_dv2sx"]
-[ext_resource type="Script" uid="uid://qpc64357757b" path="res://scripts/ui/InteractableMenuZone.cs" id="4_1urxi"]
-[ext_resource type="Texture2D" uid="uid://cs16aoa7vi7bw" path="res://Art/kkrn_icon_map_3.png" id="4_dv2sx"]
-[ext_resource type="PackedScene" uid="uid://dxkrwvo1vdgmf" path="res://scenes/area_select.tscn" id="6_1urxi"]
-[ext_resource type="PackedScene" uid="uid://dku6ffciby1h6" path="res://scenes/upgrade_shop.tscn" id="7_dthvl"]
+[ext_resource type="Texture2D" uid="uid://cs16aoa7vi7bw" path="res://assets/hub/kkrn_icon_map_3.png" id="4_dv2sx"]
+[ext_resource type="Script" uid="uid://qpc64357757b" path="res://user_interface/menus/InteractableMenuZone.cs" id="4_h4u0e"]
+[ext_resource type="PackedScene" uid="uid://dxkrwvo1vdgmf" path="res://user_interface/menus/area_select.tscn" id="6_1urxi"]
+[ext_resource type="PackedScene" uid="uid://dku6ffciby1h6" path="res://user_interface/menus/upgrade_shop.tscn" id="7_dthvl"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jk410"]
 radius = 32.0
@@ -29,11 +29,11 @@ size = Vector2(31.362808, 30.257828)
 [node name="GameScreen" type="Node2D" unique_id=1348434135]
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1892440774]
-script = ExtResource("1_t5odh")
+script = ExtResource("1_hmjqm")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1343365003]
 position = Vector2(600, 500)
-script = ExtResource("2_3uriw")
+script = ExtResource("2_ivwmh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=627204415]
 shape = SubResource("CapsuleShape2D_jk410")
@@ -45,7 +45,7 @@ animation = &"Sample"
 
 [node name="AreaSelection" type="Area2D" parent="." unique_id=588325954 node_paths=PackedStringArray("_targetMenuUI", "_prompt", "_player")]
 position = Vector2(600, 330)
-script = ExtResource("4_1urxi")
+script = ExtResource("4_h4u0e")
 _targetMenuUI = NodePath("../CanvasLayer/AreaSelect")
 _prompt = NodePath("../CanvasLayer/Prompt")
 _player = NodePath("../Player")
@@ -62,7 +62,7 @@ shape = SubResource("RectangleShape2D_htmvv")
 
 [node name="UpgradeShop" type="Area2D" parent="." unique_id=1467401297 node_paths=PackedStringArray("_targetMenuUI", "_prompt", "_player")]
 position = Vector2(600, 330)
-script = ExtResource("4_1urxi")
+script = ExtResource("4_h4u0e")
 _targetMenuUI = NodePath("../CanvasLayer/UpgradeShop")
 _prompt = NodePath("../CanvasLayer/Prompt2")
 _player = NodePath("../Player")
