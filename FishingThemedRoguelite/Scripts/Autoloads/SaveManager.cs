@@ -1,15 +1,30 @@
 using Godot;
-using System;
 
 public partial class SaveManager : Node
 {
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
-	{
-	}
+    public static SaveManager Instance { get; private set; }
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-	}
+    public override void _EnterTree()
+    {
+        Instance = this;
+    }
+
+    private SaveData CollectSaveData()
+    {
+        SaveData data = new SaveData();
+
+        data.Currency = GameStatsManager.Instance.Currency;
+        data.TotalCatches = GameStatsManager.Instance.TotalCatches;
+
+        data.RodStrength = UpgradesManager.Instance.GetLevel(UpgradeType.RodStrength);
+        data.HookStrength = UpgradesManager.Instance.GetLevel(UpgradeType.HookStrength);
+        data.ShopQuality = UpgradesManager.Instance.GetLevel(UpgradeType.ShopQuality);
+
+        for (int i = 1; i <= 4; i++)
+        {
+            data.UnlockedLevels[i] = LevelManager.Instance.IsLevelUnlocked(i);
+        }
+
+        return data;
+    }
 }

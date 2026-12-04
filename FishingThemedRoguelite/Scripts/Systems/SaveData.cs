@@ -1,15 +1,19 @@
-using Godot;
-using System;
-
-public partial class SaveData : Node
+using System.Collections.Generic;
+public class SaveData
 {
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
-	{
-	}
+    public int Currency { get; set; } = 100;
+    public int TotalCatches { get; set; } = 0;
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-	}
+    public int RodStrength { get; set; } = 1;
+    public int HookStrength { get; set; } = 1;
+    public int ShopQuality { get; set; } = 1;
+
+    public Dictionary<int, bool> UnlockedLevels { get; set; }
+        = new()
+        {
+            {1, true},
+            {2, false},
+            {3, false},
+            {4, false}
+        };
 }
