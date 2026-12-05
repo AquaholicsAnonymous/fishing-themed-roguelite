@@ -13,7 +13,7 @@ public partial class DeathScreen : CanvasLayer
         _backgroundDim = GetNode<ColorRect>("ColorRect");
 		_menuPanel = GetNode<PanelContainer>("PanelContainer");
 
-		VisibilityChanged += OnVisiblityChanged;
+		VisibilityChanged += OnVisibilityChanged;
     }
 
 	private async void OnVisiblityChanged()
