@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://c8jhkjbtm73ad" path="res://Scripts/UI/MainMenu.cs" id="2_m1kxf"]
 [ext_resource type="PackedScene" uid="uid://8tcx4gphxpa5" path="res://scenes/ui/play_button.tscn" id="3_x2yvf"]
 
-[node name="MainMenu" type="Control" unique_id=305687297]
+[node name="MainMenu" type="Control" unique_id=305687297 groups=["disable_pause"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

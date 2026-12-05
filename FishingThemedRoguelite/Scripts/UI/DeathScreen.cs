@@ -20,6 +20,11 @@ public partial class DeathScreen : CanvasLayer
 	{
 		if (Visible)
 		{
+			if(PauseMenu.Instance != null)
+			{
+				PauseMenu.Instance.CanPause = false;
+			}
+
 			_backgroundDim.Modulate = new Color(1, 1, 1, 0);
 			_menuPanel.Modulate = new Color(1, 1, 1, 0);
 
@@ -60,4 +65,12 @@ public partial class DeathScreen : CanvasLayer
 
 		GetTree().ChangeSceneToFile("uid://lal7mifx14re");
     }
+
+	public override void _ExitTree()
+	{
+    	if (PauseMenu.Instance != null)
+    	{
+    	    PauseMenu.Instance.CanPause = true;
+    	}
+	}
 }

@@ -31,6 +31,10 @@ window/stretch/aspect="expand"
 
 project/assembly_name="FishingThemedRoguelite"
 
+[global_group]
+
+disable_pause=""
+
 [gui]
 
 common/snap_controls_to_pixels=false

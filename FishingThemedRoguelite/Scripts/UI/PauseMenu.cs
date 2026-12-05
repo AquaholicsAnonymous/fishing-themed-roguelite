@@ -5,20 +5,26 @@ namespace FishingThemedRoguelite.UI;
 
 public partial class PauseMenu : CanvasLayer
 {
+    public static PauseMenu Instance { get; private set; }
+
+    public bool CanPause { get; set; } = true;
+
     public override void _Ready()
     {
+        Instance = this;
+
         Hide();
     }
 
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (GetTree().CurrentScene?.SceneFilePath.EndsWith("main_menu.tscn") == true)
+        if (@event.IsActionPressed("ui_cancel"))
         {
-            return;
-        }
+            if (!CanPause || GetTree().GetFirstNodeInGroup("disable_pause") != null)
+            {
+                return;
+            }
 
-        if (@event.IsActionPressed("pause"))
-        {
             TogglePause();
             GetViewport().SetInputAsHandled();
         }
