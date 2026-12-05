@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://btutm7w5c2c0q"]
 
 [ext_resource type="Script" uid="uid://bvx2tosm0fr7g" path="res://Scripts/UI/PauseMenu.cs" id="1_n87rw"]
+[ext_resource type="PackedScene" uid="uid://lal7mifx14re" path="res://scenes/ui/main_menu.tscn" id="2_8uki6"]
 [ext_resource type="Theme" uid="uid://qaii8ct3eg7t" path="res://assets/themes/menu_theme.tres" id="2_myx47"]
 [ext_resource type="FontFile" uid="uid://diagb2ubotdml" path="res://assets/fonts/IMFellDWPicaSC-Regular.ttf" id="3_kukqi"]
 
@@ -26,6 +27,7 @@ corner_radius_bottom_left = 10
 process_mode = 3
 layer = 10
 script = ExtResource("1_n87rw")
+_mainMenu = ExtResource("2_8uki6")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1364564277]
 offset_right = 1152.0

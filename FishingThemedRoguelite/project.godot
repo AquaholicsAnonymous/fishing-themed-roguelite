@@ -21,6 +21,7 @@ PauseMenu="*uid://btutm7w5c2c0q"
 LevelManager="*uid://cgp4we41xuuny"
 GameStatsManager="*uid://dqm7031wgyjha"
 UpgradesManager="*uid://3ciojui2v5s2"
+PauseManager="*uid://clhh3r0u0l56r"
 
 [display]
 
@@ -30,6 +31,10 @@ window/stretch/aspect="expand"
 [dotnet]
 
 project/assembly_name="FishingThemedRoguelite"
+
+[gui]
+
+common/snap_controls_to_pixels=false
 
 [input]
 
