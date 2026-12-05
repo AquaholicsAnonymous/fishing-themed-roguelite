@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://fw2big824358" path="res://Scripts/Components/HealthComponent.cs" id="3_g34oh"]
 [ext_resource type="PackedScene" uid="uid://dxpu37s0hwbp6" path="res://scenes/ui/hud.tscn" id="4_17ir4"]
 [ext_resource type="Script" uid="uid://bysytto18ncj1" path="res://Scripts/Entities/Enemy.cs" id="4_85pk6"]
+[ext_resource type="PackedScene" uid="uid://cqao2smd6rv02" path="res://scenes/ui/death_screen.tscn" id="7_cahee"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g34oh"]
 radius = 32.0
@@ -54,3 +55,6 @@ animation = &"Sample"
 script = ExtResource("3_g34oh")
 
 [node name="HUD" parent="." unique_id=1636802346 instance=ExtResource("4_17ir4")]
+
+[node name="DeathScreen" parent="." unique_id=790041072 instance=ExtResource("7_cahee")]
+visible = false

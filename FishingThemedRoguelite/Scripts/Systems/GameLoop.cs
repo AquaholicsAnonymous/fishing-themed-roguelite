@@ -13,6 +13,7 @@ public partial class GameLoop : Node2D
     private HealthComponent _health;
     private HeartBar _heartBar;
     private Player _player;
+    private DeathScreen _deathScreen;
 
     private double _damageCooldownRemaining;
     private bool _isReturningToHub;
@@ -22,6 +23,9 @@ public partial class GameLoop : Node2D
         _health = GetNode<HealthComponent>("HealthComponent");
         _heartBar = GetNode<HeartBar>("HUD/MarginContainer/HBoxContainer/HeartBar");
         _player = GetNode<Player>("Player");
+        
+        _deathScreen = GetNode<DeathScreen>("DeathScreen");
+        _deathScreen.Hide();
 
         _health.OnHealthChanged += OnHealthChanged;
 
@@ -61,18 +65,15 @@ public partial class GameLoop : Node2D
             _isReturningToHub = true;
             _player.IsPlayerMovable = false;
 
-            Callable.From(ReturnToHub).CallDeferred();
+            Callable.From(ShowDeathScreen).CallDeferred();
         }
     }
 
-    private void ReturnToHub()
+    private void ShowDeathScreen()
     {
-        Error result = GetTree().ChangeSceneToFile("uid://d04iphpirleet");
+        GetTree().Paused = true;
 
-        if (result != Error.Ok)
-        {
-            GD.PushError($"Could not return to hub: {result}");
-        }
+        _deathScreen.Show();
     }
 
     public override void _ExitTree()
