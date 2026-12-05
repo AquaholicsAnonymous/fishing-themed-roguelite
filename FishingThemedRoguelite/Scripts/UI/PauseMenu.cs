@@ -35,7 +35,7 @@ public partial class PauseMenu : CanvasLayer
         }
     }
 
-    public void OnPauseStateChanged(bool isPaused)
+    private void OnPauseStateChanged(bool isPaused)
     {
         Visible = isPaused;
     }
