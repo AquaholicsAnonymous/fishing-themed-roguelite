@@ -2,7 +2,9 @@
 
 [ext_resource type="Theme" uid="uid://qaii8ct3eg7t" path="res://assets/themes/menu_theme.tres" id="1_njuei"]
 [ext_resource type="Script" uid="uid://clrg8tnw4bvrd" path="res://Scripts/UI/DeathScreen.cs" id="1_w6at5"]
+[ext_resource type="PackedScene" uid="uid://d04iphpirleet" path="res://scenes/world/game_screen.tscn" id="2_oad3j"]
 [ext_resource type="FontFile" uid="uid://diagb2ubotdml" path="res://assets/fonts/IMFellDWPicaSC-Regular.ttf" id="2_w6at5"]
+[ext_resource type="PackedScene" uid="uid://lal7mifx14re" path="res://scenes/ui/main_menu.tscn" id="3_sfg43"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ascqi"]
 corner_radius_top_left = 25
@@ -13,6 +15,8 @@ corner_radius_bottom_left = 25
 [node name="DeathScreen" type="CanvasLayer" unique_id=1880512294]
 process_mode = 3
 script = ExtResource("1_w6at5")
+_hubScene = ExtResource("2_oad3j")
+_mainMenu = ExtResource("3_sfg43")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=876133475]
 offset_right = 1152.0

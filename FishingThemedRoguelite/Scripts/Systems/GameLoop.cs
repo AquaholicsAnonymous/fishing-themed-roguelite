@@ -23,7 +23,7 @@ public partial class GameLoop : Node2D
         _health = GetNode<HealthComponent>("HealthComponent");
         _heartBar = GetNode<HeartBar>("HUD/MarginContainer/HBoxContainer/HeartBar");
         _player = GetNode<Player>("Player");
-        
+
         _deathScreen = GetNode<DeathScreen>("DeathScreen");
         _deathScreen.Hide();
 

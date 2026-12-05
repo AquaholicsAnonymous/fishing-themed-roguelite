@@ -1,3 +1,4 @@
+using FishingThemedRoguelite.Autoloads;
 using Godot;
 using System;
 
@@ -5,53 +6,40 @@ namespace FishingThemedRoguelite.UI;
 
 public partial class PauseMenu : CanvasLayer
 {
-    public static PauseMenu Instance { get; private set; }
+    [Export]
+    private PackedScene _mainMenu;
 
+    public static PauseMenu Instance { get; private set; }
     public bool CanPause { get; set; } = true;
 
     public override void _Ready()
     {
-        Instance = this;
-
         Hide();
+        PauseManager.Instance.PauseStateChanged += OnPauseStateChanged;
     }
 
-    public override void _UnhandledInput(InputEvent @event)
+    public override void _ExitTree()
     {
-        if (@event.IsActionPressed("ui_cancel"))
+        if (PauseManager.Instance != null)
         {
-            if (!CanPause || GetTree().GetFirstNodeInGroup("disable_pause") != null)
-            {
-                return;
-            }
-
-            TogglePause();
-            GetViewport().SetInputAsHandled();
+            PauseManager.Instance.PauseStateChanged -= OnPauseStateChanged;
         }
     }
 
-    public void TogglePause()
+    public void OnPauseStateChanged(bool isPaused)
     {
-        bool newPauseState = !GetTree().Paused;
-
-        if (newPauseState)
-        {
-            GetTree().CallGroup("closable_menus", nameof(AreaSelectScreen.CloseMenu));
-        }
-
-        GetTree().Paused = newPauseState;
-        Visible = newPauseState;
+        Visible = isPaused;
     }
 
     private void OnResumeButtonPressed()
     {
-        TogglePause();
+        PauseManager.Instance.SetPaused(false);
     }
 
     private void OnQuitToMainMenuButtonPressed()
     {
-        TogglePause();
-        GetTree().ChangeSceneToFile("uid://lal7mifx14re");
+        PauseManager.Instance.SetPaused(false);
+        GetTree().ChangeSceneToPacked(_mainMenu);
     }
 
     private void OnQuitButtonPressed()
