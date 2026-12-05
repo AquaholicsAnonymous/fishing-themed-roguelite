@@ -11,7 +11,7 @@ public partial class DeathScreen : CanvasLayer
 
     [Export(PropertyHint.File, "*.tscn")]
     public string MainMenuScenePath { get; set; }
-    
+
     private ColorRect _backgroundDim;
     private PanelContainer _menuPanel;
 

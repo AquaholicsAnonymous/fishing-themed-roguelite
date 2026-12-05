@@ -10,7 +10,7 @@ public partial class PauseManager : Node
     public event Action<bool> PauseStateChanged;
 
     public bool CanPause { get; set; } = true;
-    
+
     public bool IsPaused
     {
         get => GetTree().Paused;
