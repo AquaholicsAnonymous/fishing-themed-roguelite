@@ -11,7 +11,7 @@ corner_radius_bottom_right = 25
 corner_radius_bottom_left = 25
 
 [node name="DeathScreen" type="CanvasLayer" unique_id=1880512294]
-process_mode = 2
+process_mode = 3
 script = ExtResource("1_w6at5")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=876133475]
