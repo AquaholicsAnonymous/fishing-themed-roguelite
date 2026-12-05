@@ -6,6 +6,12 @@ namespace FishingThemedRoguelite.UI;
 
 public partial class DeathScreen : CanvasLayer
 {
+    [Export(PropertyHint.File, "*.tscn")]
+    public string GameScreenScenePath { get; set; }
+
+    [Export(PropertyHint.File, "*.tscn")]
+    public string MainMenuScenePath { get; set; }
+    
     private ColorRect _backgroundDim;
     private PanelContainer _menuPanel;
 
@@ -72,15 +78,13 @@ public partial class DeathScreen : CanvasLayer
     public void OnContinueButtonPressed()
     {
         GetTree().Paused = false;
-
-        GetTree().ChangeSceneToFile("uid://d04iphpirleet");
+        GetTree().ChangeSceneToFile(GameScreenScenePath);
     }
 
     public void OnQuitButtonPressed()
     {
         GetTree().Paused = false;
-
-        GetTree().ChangeSceneToFile("uid://lal7mifx14re");
+        GetTree().ChangeSceneToFile(MainMenuScenePath);
     }
 
     public override void _ExitTree()
