@@ -45,11 +45,20 @@ public partial class DeathScreen : CanvasLayer
 		tween.SetPauseMode(Tween.TweenPauseMode.Process);
 		tween.SetParallel(true);
 
-		tween.TweenProperty(_backgroundDim, "modulate:a", 1.0f, 0.4f).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);
+        tween
+		    .TweenProperty(_backgroundDim, "modulate:a", 1.0f, 0.4f)
+		    .SetTrans(Tween.TransitionType.Sine)
+		    .SetEase(Tween.EaseType.Out);
 
-		tween.TweenProperty(_menuPanel, "modulate:a", 1.0f, 0.6f).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);
+        tween
+            .TweenProperty(_menuPanel, "modulate:a", 1.0f, 0.6f)
+            .SetTrans(Tween.TransitionType.Sine)
+            .SetEase(Tween.EaseType.
 
-		tween.TweenProperty(_backgroundDim, "scale", Vector2.One, 0.6f).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
+        tween
+            .TweenProperty(_backgroundDim, Node2D.PropertyName.Scale, Vector2.One, 0.6f)
+            .SetTrans(Tween.TransitionType.Back)
+            .SetEase(Tween.EaseType.Out);
 	}
 
 	private void OnContinueButtonPressed()
