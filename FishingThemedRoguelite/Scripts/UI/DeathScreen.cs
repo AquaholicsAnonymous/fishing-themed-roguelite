@@ -88,7 +88,7 @@ public partial class DeathScreen : CanvasLayer
         if (PauseManager.Instance != null)
         {
             PauseManager.Instance.CanPause = true;
-            PauseManager.Instance.SetPaused(false);
+            PauseManager.Instance.IsPaused = false;
         }
     }
 }

@@ -26,6 +26,15 @@ public partial class PauseMenu : CanvasLayer
         }
     }
 
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        if (@event.IsActionPressed("pause") && CanPause)
+        {
+            PauseManager.Instance.TogglePause();
+            GetViewport().SetInputAsHandled();
+        }
+    }
+
     public void OnPauseStateChanged(bool isPaused)
     {
         Visible = isPaused;
@@ -33,12 +42,12 @@ public partial class PauseMenu : CanvasLayer
 
     private void OnResumeButtonPressed()
     {
-        PauseManager.Instance.SetPaused(false);
+        PauseManager.Instance.IsPaused = false;
     }
 
     private void OnQuitToMainMenuButtonPressed()
     {
-        PauseManager.Instance.SetPaused(false);
+        PauseManager.Instance.IsPaused = false;
         GetTree().ChangeSceneToPacked(_mainMenu);
     }
 

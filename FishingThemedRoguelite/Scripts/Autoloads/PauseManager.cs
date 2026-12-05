@@ -10,7 +10,12 @@ public partial class PauseManager : Node
     public event Action<bool> PauseStateChanged;
 
     public bool CanPause { get; set; } = true;
-    public bool IsPaused => GetTree().Paused;
+    
+    public bool IsPaused
+    {
+        get => GetTree().Paused;
+        set => SetPaused(value);
+    }
 
     public override void _EnterTree()
     {
@@ -18,21 +23,12 @@ public partial class PauseManager : Node
         ProcessMode = ProcessModeEnum.Always;
     }
 
-    public override void _UnhandledInput(InputEvent @event)
-    {
-        if (@event.IsActionPressed("pause") && CanPause)
-        {
-            TogglePause();
-            GetViewport().SetInputAsHandled();
-        }
-    }
-
     public void TogglePause()
     {
         SetPaused(!IsPaused);
     }
 
-    public void SetPaused(bool pause)
+    private void SetPaused(bool pause)
     {
         if (pause && !CanPause)
         {
