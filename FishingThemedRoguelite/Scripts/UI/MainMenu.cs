@@ -6,28 +6,12 @@ namespace FishingThemedRoguelite.UI;
 
 public partial class MainMenu : Control
 {
-    [Export]
-    private PackedScene _hubScene;
-
-    public override void _Ready()
-    {
-        if (PauseManager.Instance != null)
-        {
-            PauseManager.Instance.CanPause = false;
-        }
-    }
-
-    public override void _ExitTree()
-    {
-        if (PauseManager.Instance != null)
-        {
-            PauseManager.Instance.CanPause = true;
-        }
-    }
+    [Export(PropertyHint.File, "*.tscn")]
+    public string GameScreenPath { get; set; }
 
     private void OnPlayButtonPressed()
     {
-        GetTree().ChangeSceneToPacked(_hubScene);
+        _ = SceneManager.Instance.ChangeToScene(GameScreenPath, ScreenOverlayManager.Instance.FadeIn());
     }
 
     public void OnQuitButtonPressed()

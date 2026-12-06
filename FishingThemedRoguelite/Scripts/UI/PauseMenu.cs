@@ -48,7 +48,7 @@ public partial class PauseMenu : CanvasLayer
     private void OnQuitToMainMenuButtonPressed()
     {
         PauseManager.Instance.IsPaused = false;
-        GetTree().ChangeSceneToPacked(_mainMenu);
+        _ = SceneManager.Instance.ChangeToScene(_mainMenu.ResourcePath, ScreenOverlayManager.Instance.FadeIn());
     }
 
     private void OnQuitButtonPressed()

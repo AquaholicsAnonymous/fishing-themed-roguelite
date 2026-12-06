@@ -45,7 +45,10 @@ public partial class AreaSelectScreen : CanvasLayer
     {
         if (levelIndex >= 0 && levelIndex < LevelScenes.Count && LevelScenes[levelIndex] != null)
         {
-            GetTree().ChangeSceneToPacked(LevelScenes[levelIndex]);
+            _ = SceneManager.Instance.ChangeToScene(
+                LevelScenes[levelIndex].ResourcePath,
+                ScreenOverlayManager.Instance.FadeIn()
+                );
         }
         else
         {
