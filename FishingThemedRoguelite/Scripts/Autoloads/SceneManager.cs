@@ -16,7 +16,7 @@ public partial class SceneManager : Node
         Instance = this;
     }
 
-    public async Task ChangeToScene(string scenePath, Task preTransitionTask = null, bool autoFadeOut = true)
+    public async Task ChangeToScene(string scenePath, bool fade = true)
     {
         if (_isTransitioning)
         {
@@ -26,19 +26,25 @@ public partial class SceneManager : Node
 
         try
         {
-            if (preTransitionTask != null)
+            if (fade && ScreenOverlayManager.Instance != null)
             {
-                await preTransitionTask;
+                await ScreenOverlayManager.Instance.FadeIn();
             }
 
             Error err = GetTree().ChangeSceneToFile(scenePath);
             if (err != Error.Ok)
             {
                 GD.PushError($"SceneManager failed to load '{scenePath}': {err}");
+                if (fade && ScreenOverlayManager.Instance != null)
+                {
+                    await ScreenOverlayManager.Instance.FadeOut();
+                }
                 return;
             }
 
-            if (autoFadeOut && ScreenOverlayManager.Instance != null)
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+
+            if (fade && ScreenOverlayManager.Instance != null)
             {
                 await ScreenOverlayManager.Instance.FadeOut();
             }
@@ -49,9 +55,9 @@ public partial class SceneManager : Node
         }
     }
 
-    public async Task ChangeToScene(PackedScene scene, Task preTransitionTask = null, bool autoFadeOut = true)
+    public async Task ChangeToScene(PackedScene scene, bool fade = true)
     {
-        if (_isTransitioning)
+       if (_isTransitioning)
         {
             return;
         }
@@ -59,19 +65,25 @@ public partial class SceneManager : Node
 
         try
         {
-            if (preTransitionTask != null)
+            if (fade && ScreenOverlayManager.Instance != null)
             {
-                await preTransitionTask;
+                await ScreenOverlayManager.Instance.FadeIn();
             }
 
             Error err = GetTree().ChangeSceneToPacked(scene);
             if (err != Error.Ok)
             {
                 GD.PushError($"SceneManager failed to load '{scene.ResourcePath}': {err}");
+                if (fade && ScreenOverlayManager.Instance != null)
+                {
+                    await ScreenOverlayManager.Instance.FadeOut();
+                }
                 return;
             }
 
-            if (autoFadeOut && ScreenOverlayManager.Instance != null)
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+
+            if (fade && ScreenOverlayManager.Instance != null)
             {
                 await ScreenOverlayManager.Instance.FadeOut();
             }

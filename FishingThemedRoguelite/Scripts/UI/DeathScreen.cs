@@ -78,13 +78,13 @@ public partial class DeathScreen : CanvasLayer
     public void OnContinueButtonPressed()
     {
         GetTree().Paused = false;
-        _ = SceneManager.Instance.ChangeToScene(GameScreenScenePath, ScreenOverlayManager.Instance.FadeIn());
+        _ = SceneManager.Instance.ChangeToScene(GameScreenScenePath);
     }
 
     public void OnQuitButtonPressed()
     {
         GetTree().Paused = false;
-        _ = SceneManager.Instance.ChangeToScene(MainMenuScenePath, ScreenOverlayManager.Instance.FadeIn());
+        _ = SceneManager.Instance.ChangeToScene(MainMenuScenePath);
     }
 
     public override void _ExitTree()

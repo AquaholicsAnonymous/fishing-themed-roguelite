@@ -11,7 +11,7 @@ public partial class MainMenu : Control
 
     private void OnPlayButtonPressed()
     {
-        _ = SceneManager.Instance.ChangeToScene(GameScreenPath, ScreenOverlayManager.Instance.FadeIn());
+        _ = SceneManager.Instance.ChangeToScene(GameScreenPath);
     }
 
     public void OnQuitButtonPressed()
