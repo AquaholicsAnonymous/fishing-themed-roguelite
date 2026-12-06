@@ -12,7 +12,7 @@ public partial class SaveSlotMenu : Control
 	public override void _Ready()
 	{
 		var container = GetNode<VBoxContainer>(
-            "CenterContainer/VBoxContainer"
+        	"CenterContainer/VBoxContainer"
 		);
 
 		container.GetNode<Button>("Slot1Button").Pressed

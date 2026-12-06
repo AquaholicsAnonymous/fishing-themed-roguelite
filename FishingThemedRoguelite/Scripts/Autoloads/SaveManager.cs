@@ -10,6 +10,8 @@ public partial class SaveManager : Node
 
 	public int CurrentSlot { get; private set; } = 1;
 
+	private bool _hasLoadedGame = false;
+
 	public override void _EnterTree()
 	{
 		Instance = this;
@@ -20,21 +22,6 @@ public partial class SaveManager : Node
 		return $"user://save{CurrentSlot}.json";
 	}
 
-	public void SelectSlot(int slot)
-	{
-		if (slot < 1 || slot > 3)
-		{
-			return;
-		}
-
-		if (CurrentSlot != slot)
-		{
-			_hasLoadedGame = false;
-		}
-
-		CurrentSlot = slot;
-	}
-
 	public bool LoadSlot(int slot)
 	{
 		if (slot < 1 || slot > 3)
@@ -42,7 +29,8 @@ public partial class SaveManager : Node
 			return false;
 		}
 
-		SelectSlot(slot);
+		CurrentSlot = slot;
+		_hasLoadedGame = false;
 
 		SaveData data = LoadGame();
 
@@ -55,8 +43,17 @@ public partial class SaveManager : Node
 
 		return true;
 	}
-	
-	private bool _hasLoadedGame = false;
+
+	public void AutoSave()
+	{
+		if (!_hasLoadedGame)
+		{
+			return;
+		}
+
+		SaveGame();
+		_hasLoadedGame = false;
+	}
 
 	private SaveData CollectSaveData()
 	{
@@ -76,7 +73,8 @@ public partial class SaveManager : Node
 
 		return data;
 	}
-	public void SaveGame()
+	
+	private void SaveGame()
 	{
 		SaveData data = CollectSaveData();
 
@@ -149,16 +147,5 @@ public partial class SaveManager : Node
 		);
 
 		_hasLoadedGame = true;
-	}
-
-	public void AutoSave()
-	{
-		if (!_hasLoadedGame)
-		{
-			return;
-		}
-
-		SaveGame();
-		_hasLoadedGame = false;
 	}
 }
