@@ -33,4 +33,19 @@ public partial class LevelManager : Node
     {
         return _unlockedLevels.TryGetValue(levelNum, out bool unlocked) && unlocked;
     }
+
+    public void RestoreLevels(Dictionary<int, bool> unlockedLevels)
+    {
+        for (int i = 1; i <= 4; i++)
+        {
+            if (unlockedLevels.TryGetValue(i, out bool unlocked))
+            {
+                _unlockedLevels[i] = unlocked;
+            }
+            else
+            {
+                _unlockedLevels[i] = (i == 1);
+            }
+        }
+    }
 }

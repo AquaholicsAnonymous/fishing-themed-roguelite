@@ -73,4 +73,16 @@ public partial class UpgradesManager : Node
         UpgradePurchased?.Invoke(type, _levels[type]);
         return true;
     }
+
+    public void RestoreUpgrades(int rodStrength, int hookStrength, int shopQuality)
+    {
+        _levels[UpgradeType.RodStrength] =
+            Math.Clamp(rodStrength, 1, MaxLevel);
+
+        _levels[UpgradeType.HookStrength] =
+            Math.Clamp(hookStrength, 1, MaxLevel);
+
+        _levels[UpgradeType.ShopQuality] =
+            Math.Clamp(shopQuality, 1, MaxLevel);
+    }
 }

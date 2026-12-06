@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using FishingThemedRoguelite.Autoloads;
 
 namespace FishingThemedRoguelite.UI;
 
@@ -44,12 +45,16 @@ public partial class PauseMenu : CanvasLayer
 
     private void OnQuitToMainMenuButtonPressed()
     {
+        SaveManager.Instance.AutoSave();
+        
         TogglePause();
         GetTree().ChangeSceneToFile("uid://lal7mifx14re");
     }
 
     private void OnQuitButtonPressed()
     {
+        SaveManager.Instance.AutoSave();
+
         GetTree().Quit();
     }
 }

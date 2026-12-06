@@ -61,4 +61,10 @@ public partial class GameStatsManager : Node
         CatchesChanged?.Invoke(TotalCatches);
         return true;
     }
+
+    public void RestoreStats(int currency, int totalCatches)
+    {
+        Currency = currency;
+        TotalCatches = totalCatches;
+    }
 }
