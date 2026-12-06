@@ -2,6 +2,7 @@ using FishingThemedRoguelite.Components;
 using FishingThemedRoguelite.UI;
 using FishingThemedRoguelite.Entities;
 using Godot;
+using FishingThemedRoguelite.Autoloads;
 
 namespace FishingThemedRoguelite.Systems;
 
@@ -30,6 +31,8 @@ public partial class GameLoop : Node2D
         _health.OnHealthChanged += OnHealthChanged;
 
         _health.CurrentHealth = StartingHealth;
+
+        GameStatsManager.Instance.InitialCatches = GameStatsManager.Instance.TotalCatches;
     }
 
     public override void _PhysicsProcess(double delta)

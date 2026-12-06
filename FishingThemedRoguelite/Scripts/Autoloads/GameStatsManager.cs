@@ -5,16 +5,14 @@ namespace FishingThemedRoguelite.Autoloads;
 
 public partial class GameStatsManager : Node
 {
-    public static GameStatsManager Instance
-    {
-        get; private set;
-    }
+    public static GameStatsManager Instance { get; private set; }
 
     public event Action<int> CurrencyChanged;
     public event Action<int> CatchesChanged;
 
     public int Currency { get; private set; } = 100;
     public int TotalCatches { get; private set; } = 0;
+    public int InitialCatches { get; set; }
 
     public override void _EnterTree()
     {
@@ -60,5 +58,10 @@ public partial class GameStatsManager : Node
         TotalCatches -= amount;
         CatchesChanged?.Invoke(TotalCatches);
         return true;
+    }
+
+    public int CatchesGained()
+    {
+        return TotalCatches - InitialCatches;
     }
 }

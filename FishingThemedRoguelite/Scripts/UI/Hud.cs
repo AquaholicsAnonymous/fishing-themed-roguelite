@@ -6,8 +6,11 @@ namespace FishingThemedRoguelite.UI;
 
 public partial class Hud : CanvasLayer
 {
-    [Export] private Label _currencyLabel;
-    [Export] private Label _catchesLabel;
+    [Export]
+    private Label _currencyLabel;
+
+    [Export]
+    private Label _catchesLabel;
 
     public override void _Ready()
     {

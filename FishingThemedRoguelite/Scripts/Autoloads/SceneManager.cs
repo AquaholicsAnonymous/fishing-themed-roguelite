@@ -57,7 +57,7 @@ public partial class SceneManager : Node
 
     public async Task ChangeToScene(PackedScene scene, bool fade = true)
     {
-       if (_isTransitioning)
+        if (_isTransitioning)
         {
             return;
         }
