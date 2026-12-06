@@ -48,4 +48,37 @@ public partial class SceneManager : Node
             _isTransitioning = false;
         }
     }
+
+    public async Task ChangeToScene(PackedScene scene, Task preTransitionTask = null, bool autoFadeOut = true)
+    {
+        if (_isTransitioning)
+        {
+            return;
+        }
+        _isTransitioning = true;
+
+        try
+        {
+            if (preTransitionTask != null)
+            {
+                await preTransitionTask;
+            }
+
+            Error err = GetTree().ChangeSceneToPacked(scene);
+            if (err != Error.Ok)
+            {
+                GD.PushError($"SceneManager failed to load '{scene.ResourcePath}': {err}");
+                return;
+            }
+
+            if (autoFadeOut && ScreenOverlayManager.Instance != null)
+            {
+                await ScreenOverlayManager.Instance.FadeOut();
+            }
+        }
+        finally
+        {
+            _isTransitioning = false;
+        }
+    }
 }
