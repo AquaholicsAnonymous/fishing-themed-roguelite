@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://cqao2smd6rv02"]
+
+[ext_resource type="Theme" uid="uid://qaii8ct3eg7t" path="res://assets/themes/menu_theme.tres" id="1_njuei"]
+[ext_resource type="Script" uid="uid://clrg8tnw4bvrd" path="res://Scripts/UI/DeathScreen.cs" id="1_w6at5"]
+[ext_resource type="FontFile" uid="uid://diagb2ubotdml" path="res://assets/fonts/IMFellDWPicaSC-Regular.ttf" id="2_w6at5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ascqi"]
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[node name="DeathScreen" type="CanvasLayer" unique_id=1880512294]
+process_mode = 3
+script = ExtResource("1_w6at5")
+GameScreenScenePath = "uid://d04iphpirleet"
+MainMenuScenePath = "uid://lal7mifx14re"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=876133475]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 0.60784316)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=105657181]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -373.5
+offset_top = -258.25
+offset_right = 373.5
+offset_bottom = 258.25
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_njuei")
+theme_override_styles/panel = SubResource("StyleBoxFlat_ascqi")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1492483201]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 75
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1192276267]
+layout_mode = 2
+
+[node name="Defeated" type="RichTextLabel" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1773966670]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_w6at5")
+theme_override_font_sizes/normal_font_size = 90
+bbcode_enabled = true
+text = "[shake]DEFEATED[/shake]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="CatchesGotAway" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1022617791]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_w6at5")
+theme_override_font_sizes/font_size = 50
+text = "some catches got away"
+horizontal_alignment = 1
+
+[node name="MenuOptions" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=921658670]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Continue" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/MenuOptions" unique_id=1832715770]
+custom_minimum_size = Vector2(350, 75)
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("2_w6at5")
+text = "continue
+"
+
+[node name="Quit" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/MenuOptions" unique_id=2141443027]
+custom_minimum_size = Vector2(0, 75)
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_w6at5")
+text = "quit"
+
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/MenuOptions/Continue" to="." method="OnContinueButtonPressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/MenuOptions/Quit" to="." method="OnQuitButtonPressed"]
