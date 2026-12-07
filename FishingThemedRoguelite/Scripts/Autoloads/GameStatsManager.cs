@@ -60,8 +60,5 @@ public partial class GameStatsManager : Node
         return true;
     }
 
-    public int CatchesGained()
-    {
-        return TotalCatches - InitialCatches;
-    }
+    public int CatchesGained => TotalCatches - InitialCatches;
 }
