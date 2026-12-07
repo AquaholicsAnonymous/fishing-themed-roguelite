@@ -11,7 +11,7 @@ public partial class GameStatsManager : Node
     public event Action<int> CatchesChanged;
 
     public int Currency { get; private set; } = 100;
-    public int TotalCatches { get; private set; } = 0;
+    public int TotalCatches { get; private set; } = 5;
     public int InitialCatches { get; set; }
 
     public override void _EnterTree()
@@ -19,7 +19,7 @@ public partial class GameStatsManager : Node
         Instance = this;
     }
 
-    public void AddCurrecny(int amount)
+    public void AddCurrency(int amount)
     {
         if (amount <= 0)
         {
