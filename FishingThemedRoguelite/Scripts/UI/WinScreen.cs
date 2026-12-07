@@ -87,7 +87,7 @@ public partial class WinScreen : CanvasLayer
     {
         if (GameStatsManager.Instance != null && _catchesGainedLabel != null)
         {
-            int catchesGained = GameStatsManager.Instance.CatchesGained();
+            int catchesGained = GameStatsManager.Instance.CatchesGained;
             _catchesGainedLabel.Text = $"catches collected: {catchesGained}";
         }
     }
