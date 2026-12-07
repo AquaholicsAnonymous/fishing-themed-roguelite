@@ -7,11 +7,17 @@ namespace FishingThemedRoguelite.UI;
 
 public partial class UpgradeShop : Control
 {
-    [Export] private TextureButton _rodButton;
-    [Export] private TextureButton _hookButton;
-    [Export] private TextureButton _shopButton;
+    [Export]
+    private TextureButton _rodButton;
 
-    [Export] BaseButton BackButton { get; set; }
+    [Export]
+    private TextureButton _hookButton;
+
+    [Export]
+    private TextureButton _shopButton;
+
+    [Export]
+    public BaseButton BackButton { get; private set; }
 
     private Dictionary<UpgradeType, (TextureButton Button, Label Label)> _upgradeButtons;
 

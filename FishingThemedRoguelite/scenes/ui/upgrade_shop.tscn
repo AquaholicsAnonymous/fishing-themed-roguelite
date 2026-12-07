@@ -43,7 +43,7 @@ BackButton = NodePath("Back")
 layout_mode = 0
 offset_right = 1153.0
 offset_bottom = 647.0
-color = Color(0.40069774, 0.40069774, 0.40069768, 1)
+color = Color(0.4, 0.4, 0.4, 1)
 
 [node name="Back" type="Button" parent="." unique_id=1615215821]
 custom_minimum_size = Vector2(200, 75)
