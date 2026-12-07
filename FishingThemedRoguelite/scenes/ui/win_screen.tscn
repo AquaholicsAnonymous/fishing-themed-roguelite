@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://duhalr0lwfl0v"]
+
+[ext_resource type="Theme" uid="uid://qaii8ct3eg7t" path="res://assets/themes/menu_theme.tres" id="1_uqtu8"]
+[ext_resource type="Script" uid="uid://dq8mvqpeiailv" path="res://Scripts/UI/WinScreen.cs" id="1_xl2x5"]
+[ext_resource type="FontFile" uid="uid://diagb2ubotdml" path="res://assets/fonts/IMFellDWPicaSC-Regular.ttf" id="2_xl2x5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rc6je"]
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[node name="WinScreen" type="CanvasLayer" unique_id=675134195 node_paths=PackedStringArray("_catchesGainedLabel")]
+script = ExtResource("1_xl2x5")
+GameScreenScenePath = "uid://d04iphpirleet"
+_catchesGainedLabel = NodePath("PanelContainer/MarginContainer/VBoxContainer/CatchesCollected")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=674555412]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 0.60784316)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=62640981]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -412.75
+offset_top = -234.125
+offset_right = 412.75
+offset_bottom = 234.125
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_uqtu8")
+theme_override_styles/panel = SubResource("StyleBoxFlat_rc6je")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1877746255]
+layout_mode = 2
+theme_override_constants/margin_left = 45
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 45
+theme_override_constants/margin_bottom = 75
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1021055536]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PurrfectHaul" type="RichTextLabel" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=713709759]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_xl2x5")
+theme_override_font_sizes/normal_font_size = 80
+bbcode_enabled = true
+text = "PURRFECT HAUL"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="CatchesCollected" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1191923071]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_xl2x5")
+theme_override_font_sizes/font_size = 50
+text = "catches collected: "
+horizontal_alignment = 1
+
+[node name="MenuOptions" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=87810806]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+alignment = 1
+
+[node name="Continue" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/MenuOptions" unique_id=1969505122]
+custom_minimum_size = Vector2(350, 75)
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("2_xl2x5")
+text = "continue
+"
+
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/MenuOptions/Continue" to="." method="OnContinueButtonPressed"]
