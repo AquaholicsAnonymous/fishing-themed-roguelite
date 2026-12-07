@@ -17,7 +17,15 @@ public partial class ShopScreen : CanvasLayer
     private Label _totalSalePriceLabel;
 
     private int PricePerCatch => UpgradesManager.Instance.GetLevel(UpgradeType.ShopQuality);
-    private int TotalSalePrice => GameStatsManager.Instance.TotalCatches * UpgradesManager.Instance.GetLevel(UpgradeType.ShopQuality);
+    private int TotalSalePrice
+    {
+        get
+        {
+            int totalCatches = GameStatsManager.Instance.TotalCatches;
+            int level = UpgradesManager.Instance.GetLevel(UpgradeType.ShopQuality);
+            return totalCatches * level;
+        }
+    }
 
     public override void _Ready()
     {
