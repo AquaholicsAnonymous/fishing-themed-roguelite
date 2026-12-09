@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bdwv03ajo0xra"]
+
+[ext_resource type="Script" uid="uid://biwtb3mojjybv" path="res://Scripts/Entities/Boss.cs" id="1_ub7yk"]
+[ext_resource type="Script" uid="uid://fw2big824358" path="res://Scripts/Components/HealthComponent.cs" id="3_yye4w"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_htmvv"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3uc6t"]
+load_path = "res://.godot/imported/icon.svg-00a55f41757400f7387d4069be498893.ctex"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_htmvv"]
+radius = 30.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jk410"]
+radius = 150.0
+
+[node name="Boss" type="CharacterBody2D" unique_id=732644481]
+script = ExtResource("1_ub7yk")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1192240997]
+material = SubResource("CanvasItemMaterial_htmvv")
+texture = SubResource("CompressedTexture2D_3uc6t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=985423115]
+shape = SubResource("CircleShape2D_htmvv")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=419124629]
+script = ExtResource("3_yye4w")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1390585241]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1070679675]
+shape = SubResource("CircleShape2D_jk410")

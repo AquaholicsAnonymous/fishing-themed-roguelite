@@ -80,6 +80,29 @@ public partial class GameLoop : Node2D
         _deathScreen.Show();
     }
 
+    public void WinGame()
+    {
+        if (_isReturningToHub)
+        {
+            return;
+        }
+
+        _isReturningToHub = true;
+        _player.IsPlayerMovable = false;
+
+        Callable.From(ShowWinScreen).CallDeferred();
+    }
+
+    private void ShowWinScreen()
+    {
+        WinScreen winScreen = GetNode<WinScreen>("WinScreen");
+
+        GetTree().Paused = true;
+
+        winScreen.DisplayCatchesGained();
+        winScreen.Show();
+    }
+
     public override void _ExitTree()
     {
         if (GodotObject.IsInstanceValid(_health))
