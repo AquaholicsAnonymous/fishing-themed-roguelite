@@ -49,7 +49,7 @@ public partial class PauseMenu : CanvasLayer
         SaveManager.Instance.AutoSave();
 
         PauseManager.Instance.IsPaused = false;
-        GetTree().ChangeSceneToPacked(_mainMenu);
+        _ = SceneManager.Instance.ChangeToScene(_mainMenu);
     }
 
     private void OnQuitButtonPressed()

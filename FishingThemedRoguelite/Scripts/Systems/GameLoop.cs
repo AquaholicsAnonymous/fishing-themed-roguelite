@@ -2,85 +2,89 @@ using FishingThemedRoguelite.Components;
 using FishingThemedRoguelite.UI;
 using FishingThemedRoguelite.Entities;
 using Godot;
+using FishingThemedRoguelite.Autoloads;
 
 namespace FishingThemedRoguelite.Systems;
 
 public partial class GameLoop : Node2D
 {
-    private const int StartingHealth = 6;
-    private const double DamageCooldown = 1.0;
+	private const int StartingHealth = 6;
+	private const double DamageCooldown = 1.0;
 
-    private HealthComponent _health;
-    private HeartBar _heartBar;
-    private Player _player;
-    private DeathScreen _deathScreen;
+	private HealthComponent _health;
+	private HeartBar _heartBar;
+	private Player _player;
+	private DeathScreen _deathScreen;
 
-    private double _damageCooldownRemaining;
-    private bool _isReturningToHub;
+	private double _damageCooldownRemaining;
+	private bool _isReturningToHub;
 
-    public override void _Ready()
-    {
-        _health = GetNode<HealthComponent>("HealthComponent");
-        _heartBar = GetNode<HeartBar>("HUD/MarginContainer/HBoxContainer/HeartBar");
-        _player = GetNode<Player>("Player");
+	public override void _Ready()
+	{
+		_health = GetNode<HealthComponent>("HealthComponent");
+		_heartBar = GetNode<HeartBar>("HUD/MarginContainer/HBoxContainer/HeartBar");
+		_player = GetNode<Player>("Player");
 
-        _deathScreen = GetNode<DeathScreen>("DeathScreen");
-        _deathScreen.Hide();
+		_deathScreen = GetNode<DeathScreen>("DeathScreen");
+		_deathScreen.Hide();
 
-        _health.OnHealthChanged += OnHealthChanged;
+		_health.OnHealthChanged += OnHealthChanged;
 
-        _health.CurrentHealth = StartingHealth;
-    }
+		_health.CurrentHealth = StartingHealth;
 
-    public override void _PhysicsProcess(double delta)
-    {
-        if (_damageCooldownRemaining > 0)
-        {
-            _damageCooldownRemaining -= delta;
-        }
-    }
+		GameStatsManager.Instance.InitialCatches = GameStatsManager.Instance.TotalCatches;
+	}
 
-    public void TakeDamage(int amount)
-    {
-        if (_isReturningToHub ||
-            _damageCooldownRemaining > 0 ||
-            amount <= 0)
-        {
-            return;
-        }
+	public override void _PhysicsProcess(double delta)
+	{
+		if (_damageCooldownRemaining > 0)
+		{
+			_damageCooldownRemaining -= delta;
+		}
+	}
 
-        _damageCooldownRemaining = DamageCooldown;
-        _health.CurrentHealth = HealthComponent.CalculateRemainingHealth(
-            _health.CurrentHealth, amount);
-    }
+	public void TakeDamage(int amount)
+{
+	if (_isReturningToHub ||
+		_player.IsInvulnerable ||
+		_damageCooldownRemaining > 0 ||
+		amount <= 0)
+	{
+		return;
+	}
 
-    private void OnHealthChanged(int newHealth, int oldHealth)
-    {
-        _heartBar.UpdateHealth(newHealth);
+	_damageCooldownRemaining = DamageCooldown;
+	_health.CurrentHealth = HealthComponent.CalculateRemainingHealth(
+		_health.CurrentHealth, amount);
+}
 
-        GD.Print($"Health: {oldHealth} -> {newHealth}");
+	private void OnHealthChanged(int newHealth, int oldHealth)
+	{
+		_heartBar.UpdateHealth(newHealth);
 
-        if (newHealth <= 0 && !_isReturningToHub)
-        {
-            _isReturningToHub = true;
-            _player.IsPlayerMovable = false;
+		GD.Print($"Health: {oldHealth} -> {newHealth}");
 
-            Callable.From(ShowDeathScreen).CallDeferred();
-        }
-    }
+		if (newHealth <= 0 && !_isReturningToHub)
+		{
+			_isReturningToHub = true;
+			_player.IsPlayerMovable = false;
 
-    private void ShowDeathScreen()
-    {
-        GetTree().Paused = true;
+			Callable.From(ShowDeathScreen).CallDeferred();
+		}
+	}
 
-        _deathScreen.Show();
-    }
+	private void ShowDeathScreen()
+	{
+		GetTree().Paused = true;
 
-    public override void _ExitTree()
-    {
-        if (GodotObject.IsInstanceValid(_health))
-        {
-            _health.OnHealthChanged -= OnHealthChanged;
-        }
-    }
+		_deathScreen.Show();
+	}
+
+	public override void _ExitTree()
+	{
+		if (GodotObject.IsInstanceValid(_health))
+		{
+			_health.OnHealthChanged -= OnHealthChanged;
+		}
+	}
 }

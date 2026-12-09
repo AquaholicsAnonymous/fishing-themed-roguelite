@@ -11,10 +11,10 @@ public partial class AreaSelectScreen : CanvasLayer
     public delegate void MenuClosedEventHandler();
 
     [Export]
-    private Container ButtonContainer { get; set; }
+    public Container ButtonContainer { get; set; }
 
     [Export]
-    private BaseButton BackButton { get; set; }
+    public BaseButton BackButton { get; private set; }
 
     [Export]
     private Godot.Collections.Array<PackedScene> LevelScenes { get; set; } = new();
@@ -45,7 +45,7 @@ public partial class AreaSelectScreen : CanvasLayer
     {
         if (levelIndex >= 0 && levelIndex < LevelScenes.Count && LevelScenes[levelIndex] != null)
         {
-            GetTree().ChangeSceneToPacked(LevelScenes[levelIndex]);
+            _ = SceneManager.Instance.ChangeToScene(LevelScenes[levelIndex]);
         }
         else
         {

@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://bbl3txgrhxupo"]
+
+[ext_resource type="Script" uid="uid://bvotlp03oywvj" path="res://Scripts/UI/ShopScreen.cs" id="1_stlgp"]
+[ext_resource type="FontFile" uid="uid://diagb2ubotdml" path="res://assets/fonts/IMFellDWPicaSC-Regular.ttf" id="2_plyct"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ttelo"]
+bg_color = Color(0.21846876, 0.20418942, 0.17087004, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.8901961, 0.8117647, 0.7058824, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c23c5"]
+bg_color = Color(0.21960784, 0.20392157, 0.17254902, 1)
+
+[node name="ShopScreen" type="CanvasLayer" unique_id=1453120779 node_paths=PackedStringArray("BackButton", "_sellButton", "_pricePerCatchLabel", "_totalSalePriceLabel")]
+script = ExtResource("1_stlgp")
+BackButton = NodePath("Back")
+_sellButton = NodePath("PanelContainer/VBoxContainer/SellAllCatches")
+_pricePerCatchLabel = NodePath("PanelContainer/VBoxContainer/PricePer")
+_totalSalePriceLabel = NodePath("PanelContainer/VBoxContainer/TotalSalePrice")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2110850549]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.4, 0.4, 0.4, 1)
+
+[node name="Back" type="Button" parent="." unique_id=322354303]
+custom_minimum_size = Vector2(200, 75)
+custom_maximum_size = Vector2(500, -1)
+offset_left = 21.0
+offset_top = 22.0
+offset_right = 221.0
+offset_bottom = 97.0
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("2_plyct")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_ttelo")
+text = "back"
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1448248886]
+custom_minimum_size = Vector2(0, 500)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_c23c5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1350117125]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+
+[node name="PricePer" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1293518557]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_plyct")
+theme_override_font_sizes/font_size = 50
+text = "$0/catch"
+horizontal_alignment = 1
+
+[node name="TotalSalePrice" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1011970840]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_plyct")
+theme_override_font_sizes/font_size = 50
+text = "total price: $0"
+horizontal_alignment = 1
+
+[node name="Separater" type="Control" parent="PanelContainer/VBoxContainer" unique_id=1490335911]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+
+[node name="SellAllCatches" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1206672241]
+custom_minimum_size = Vector2(350, 75)
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("2_plyct")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_ttelo")
+text = "sell all catches"

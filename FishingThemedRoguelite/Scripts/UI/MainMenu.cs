@@ -5,8 +5,8 @@ namespace FishingThemedRoguelite.UI;
 
 public partial class MainMenu : Control
 {
-    [Export]
-    private PackedScene _hubScene;
+    [Export(PropertyHint.File, "*.tscn")]
+    public string GameScreenPath { get; set; }
 
     private MarginContainer _mainMenuContainer;
     private SaveSlotMenu _saveSlotMenu;
@@ -41,7 +41,7 @@ public partial class MainMenu : Control
 
     private void OnSlotLoaded()
     {
-        GetTree().ChangeSceneToPacked(_hubScene);
+        _ = SceneManager.Instance.ChangeToScene(GameScreenPath);
     }
 
     private void OnBackRequested()
