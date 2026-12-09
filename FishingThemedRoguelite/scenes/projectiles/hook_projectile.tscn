@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dqc48l16qanq5"]
+
+[ext_resource type="Script" uid="uid://bxfnqmw4jck4b" path="res://Scripts/Entities/HookProjectile.cs" id="1_co527"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
+radius = 8.0
+
+[node name="HookProjectile" type="CharacterBody2D" unique_id=913444929]
+collision_layer = 0
+script = ExtResource("1_co527")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=985041151]
+shape = SubResource("CircleShape2D_xrivr")

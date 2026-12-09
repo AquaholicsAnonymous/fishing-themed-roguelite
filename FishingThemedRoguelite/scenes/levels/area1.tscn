@@ -4,8 +4,10 @@
 [ext_resource type="Script" uid="uid://ccpk3u5pfg21w" path="res://Scripts/Entities/Player.cs" id="1_e1wa2"]
 [ext_resource type="Texture2D" uid="uid://b5qac3myl80no" path="res://assets/sprites/icon.svg" id="2_43akg"]
 [ext_resource type="Script" uid="uid://fw2big824358" path="res://Scripts/Components/HealthComponent.cs" id="3_g34oh"]
+[ext_resource type="PackedScene" uid="uid://cvwdw428wym1h" path="res://scenes/weapons/fishing_rod.tscn" id="4_4nwhv"]
 [ext_resource type="PackedScene" uid="uid://dxpu37s0hwbp6" path="res://scenes/ui/hud.tscn" id="4_17ir4"]
 [ext_resource type="Script" uid="uid://bysytto18ncj1" path="res://Scripts/Entities/Enemy.cs" id="4_85pk6"]
+[ext_resource type="Script" uid="uid://d2wvql413l14q" path="res://Scripts/Components/EnemyHealth.cs" id="6_taru7"]
 [ext_resource type="PackedScene" uid="uid://cqao2smd6rv02" path="res://scenes/ui/death_screen.tscn" id="7_cahee"]
 [ext_resource type="PackedScene" uid="uid://bdwv03ajo0xra" path="res://scenes/enemies/boss.tscn" id="8_pn3ya"]
 [ext_resource type="PackedScene" uid="uid://duhalr0lwfl0v" path="res://scenes/ui/win_screen.tscn" id="9_327wu"]
@@ -40,6 +42,8 @@ scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_17ir4")
 animation = &"Sample"
 
+[node name="FishingRod" parent="Player" unique_id=1647425004 instance=ExtResource("4_4nwhv")]
+
 [node name="Enemy" type="CharacterBody2D" parent="." unique_id=1807558275]
 position = Vector2(300, 200)
 script = ExtResource("4_85pk6")
@@ -52,6 +56,9 @@ self_modulate = Color(1, 0.03137255, 0.03137255, 1)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_17ir4")
 animation = &"Sample"
+
+[node name="EnemyHealth" type="Node" parent="Enemy" unique_id=350493818]
+script = ExtResource("6_taru7")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1562913277]
 script = ExtResource("3_g34oh")
