@@ -25,6 +25,7 @@ UpgradesManager="*uid://3ciojui2v5s2"
 SaveManager="*uid://efehatq0xxsr"
 SceneManager="*uid://dhitiad5r6ml3"
 ScreenOverlayManager="*uid://drh5wernhi7vt"
+
 [display]
 
 window/stretch/mode="canvas_items"
