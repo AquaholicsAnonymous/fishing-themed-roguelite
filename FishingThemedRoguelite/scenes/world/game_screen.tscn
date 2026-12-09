@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b5qac3myl80no" path="res://assets/sprites/icon.svg" id="3_0llf4"]
 [ext_resource type="Script" uid="uid://qpc64357757b" path="res://Scripts/UI/InteractableMenuZone.cs" id="4_8qpuw"]
 [ext_resource type="Texture2D" uid="uid://cs16aoa7vi7bw" path="res://assets/sprites/kkrn_icon_map_3.png" id="5_y54s7"]
+[ext_resource type="PackedScene" uid="uid://b0807275ejhvt" path="res://scenes/ui/stats_hud.tscn" id="6_0llf4"]
 [ext_resource type="PackedScene" uid="uid://dxkrwvo1vdgmf" path="res://scenes/ui/area_select.tscn" id="6_1dwe5"]
 [ext_resource type="PackedScene" uid="uid://dku6ffciby1h6" path="res://scenes/ui/upgrade_shop.tscn" id="7_ykqrv"]
 [ext_resource type="PackedScene" uid="uid://bbl3txgrhxupo" path="res://scenes/ui/shop_screen.tscn" id="8_ygaan"]
@@ -97,7 +98,11 @@ shape = SubResource("RectangleShape2D_htmvv")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1453946992]
 
+[node name="StatsHUD" parent="CanvasLayer" unique_id=1914410937 instance=ExtResource("6_0llf4")]
+layer = 2
+
 [node name="AreaSelect" parent="CanvasLayer" unique_id=1358680638 instance=ExtResource("6_1dwe5")]
+layer = 3
 visible = false
 
 [node name="UpgradeShop" parent="CanvasLayer" unique_id=2003816348 instance=ExtResource("7_ykqrv")]
