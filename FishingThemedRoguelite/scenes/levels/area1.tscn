@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://dxpu37s0hwbp6" path="res://scenes/ui/hud.tscn" id="4_17ir4"]
 [ext_resource type="Script" uid="uid://bysytto18ncj1" path="res://Scripts/Entities/Enemy.cs" id="4_85pk6"]
 [ext_resource type="PackedScene" uid="uid://cqao2smd6rv02" path="res://scenes/ui/death_screen.tscn" id="7_cahee"]
+[ext_resource type="PackedScene" uid="uid://bdwv03ajo0xra" path="res://scenes/enemies/boss.tscn" id="8_pn3ya"]
+[ext_resource type="PackedScene" uid="uid://duhalr0lwfl0v" path="res://scenes/ui/win_screen.tscn" id="9_327wu"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g34oh"]
 radius = 32.0
@@ -57,4 +59,11 @@ script = ExtResource("3_g34oh")
 [node name="HUD" parent="." unique_id=1636802346 instance=ExtResource("4_17ir4")]
 
 [node name="DeathScreen" parent="." unique_id=790041072 instance=ExtResource("7_cahee")]
+visible = false
+
+[node name="Boss" parent="." unique_id=732644481 instance=ExtResource("8_pn3ya")]
+position = Vector2(900, 200)
+
+[node name="WinScreen" parent="." unique_id=675134195 instance=ExtResource("9_327wu")]
+process_mode = 2
 visible = false
