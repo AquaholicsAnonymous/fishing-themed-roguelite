@@ -47,14 +47,10 @@ public partial class EnemyOrb : CharacterBody2D
 			_direction * Speed * (float)delta);
 
 		if (hit == null)
-		{
 			return;
-		}
 
 		if (hit.GetCollider() == _player)
-		{
 			_gameLoop.TakeDamage(Damage);
-		}
 
 		QueueFree();
 	}
