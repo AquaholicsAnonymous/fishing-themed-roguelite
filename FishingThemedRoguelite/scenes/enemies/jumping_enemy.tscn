@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://doahpwe067h08"]
+
+[ext_resource type="Texture2D" uid="uid://b5qac3myl80no" path="res://assets/sprites/icon.svg" id="1_5s56c"]
+[ext_resource type="Script" uid="uid://b5p5akplo4ox6" path="res://Scripts/Entities/JumpingEnemy.cs" id="1_jkhum"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
+radius = 32.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_13qdw"]
+radius = 36.0
+
+[node name="JumpingEnemy" type="CharacterBody2D" unique_id=1654961260]
+script = ExtResource("1_jkhum")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=2140442919]
+self_modulate = Color(1, 1, 0, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_5s56c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1194258061]
+shape = SubResource("CircleShape2D_xrivr")
+
+[node name="ContactArea" type="Area2D" parent="." unique_id=977182773]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea" unique_id=303480026]
+shape = SubResource("CircleShape2D_13qdw")

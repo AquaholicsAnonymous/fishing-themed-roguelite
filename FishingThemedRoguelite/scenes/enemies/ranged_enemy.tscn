@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bynrapdn8tqk2"]
+
+[ext_resource type="Script" uid="uid://bh3rdh724278" path="res://Scripts/Entities/RangedEnemy.cs" id="1_k7uv6"]
+[ext_resource type="Texture2D" uid="uid://b5qac3myl80no" path="res://assets/sprites/icon.svg" id="1_tegwr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
+radius = 32.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_13qdw"]
+radius = 36.0
+
+[node name="RangedEnemy" type="CharacterBody2D" unique_id=1716242272]
+script = ExtResource("1_k7uv6")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=717590169]
+self_modulate = Color(1, 0.22352941, 1, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_tegwr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=660851348]
+shape = SubResource("CircleShape2D_xrivr")
+
+[node name="ContactArea" type="Area2D" parent="." unique_id=1577016029]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea" unique_id=167682158]
+shape = SubResource("CircleShape2D_13qdw")

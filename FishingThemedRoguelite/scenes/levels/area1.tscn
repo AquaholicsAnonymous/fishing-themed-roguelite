@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://t38v3k8ndprp"]
+
+[ext_resource type="Script" uid="uid://44h87gm3tjxq" path="res://Scripts/Systems/GameLoop.cs" id="1_17ir4"]
+[ext_resource type="Script" uid="uid://ccpk3u5pfg21w" path="res://Scripts/Entities/Player.cs" id="1_e1wa2"]
+[ext_resource type="Texture2D" uid="uid://b5qac3myl80no" path="res://assets/sprites/icon.svg" id="2_43akg"]
+[ext_resource type="Script" uid="uid://fw2big824358" path="res://Scripts/Components/HealthComponent.cs" id="3_g34oh"]
+[ext_resource type="PackedScene" uid="uid://dxpu37s0hwbp6" path="res://scenes/ui/hud.tscn" id="4_17ir4"]
+[ext_resource type="Script" uid="uid://bysytto18ncj1" path="res://Scripts/Entities/Enemy.cs" id="4_85pk6"]
+[ext_resource type="PackedScene" uid="uid://cqao2smd6rv02" path="res://scenes/ui/death_screen.tscn" id="7_cahee"]
+[ext_resource type="PackedScene" uid="uid://bdwv03ajo0xra" path="res://scenes/enemies/boss.tscn" id="8_pn3ya"]
+[ext_resource type="PackedScene" uid="uid://duhalr0lwfl0v" path="res://scenes/ui/win_screen.tscn" id="9_327wu"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g34oh"]
+radius = 32.0
+height = 64.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_17ir4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_43akg")
+}],
+"loop": 1,
+"name": &"Sample",
+"speed": 5.0
+}]
+
+[node name="GameLoop" type="Node2D" unique_id=1384273413]
+script = ExtResource("1_17ir4")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=203150093]
+position = Vector2(600, 500)
+script = ExtResource("1_e1wa2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1954386223]
+shape = SubResource("CapsuleShape2D_g34oh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=2127198327]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_17ir4")
+animation = &"Sample"
+
+[node name="Enemy" type="CharacterBody2D" parent="." unique_id=1807558275]
+position = Vector2(300, 200)
+script = ExtResource("4_85pk6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=463013741]
+shape = SubResource("CapsuleShape2D_g34oh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemy" unique_id=1970499534]
+self_modulate = Color(1, 0.03137255, 0.03137255, 1)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_17ir4")
+animation = &"Sample"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1562913277]
+script = ExtResource("3_g34oh")
+
+[node name="HUD" parent="." unique_id=1636802346 instance=ExtResource("4_17ir4")]
+
+[node name="DeathScreen" parent="." unique_id=790041072 instance=ExtResource("7_cahee")]
+visible = false
+
+[node name="Boss" parent="." unique_id=732644481 instance=ExtResource("8_pn3ya")]
+position = Vector2(900, 200)
+
+[node name="WinScreen" parent="." unique_id=675134195 instance=ExtResource("9_327wu")]
+process_mode = 2
+visible = false

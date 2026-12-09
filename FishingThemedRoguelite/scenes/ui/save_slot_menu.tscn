@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bwn0m4vi3blkx"]
+
+[ext_resource type="Script" uid="uid://ca7vi4itvf1l5" path="res://Scripts/UI/SaveSlotMenu.cs" id="1_jt7ac"]
+
+[node name="SaveSlotMenu" type="Control" unique_id=612219648]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jt7ac")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2049129097]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=123198147]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=591809835]
+layout_mode = 2
+text = "Select Save Slot"
+
+[node name="Slot1Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=374519206]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+text = "Slot 1"
+
+[node name="Slot2Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=42357470]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+text = "Slot 2"
+
+[node name="Slot3Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=614536040]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+text = "Slot 3"
+
+[node name="BackButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2027879712]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+text = "Back"
