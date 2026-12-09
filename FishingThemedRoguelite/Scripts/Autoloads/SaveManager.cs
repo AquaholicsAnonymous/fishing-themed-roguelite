@@ -71,7 +71,7 @@ public partial class SaveManager : Node
             throw new IOException(
                 $"Failed to delete save file '{path}': {error}");
         }
-    }    
+    }
 
     public void AutoSave()
     {
