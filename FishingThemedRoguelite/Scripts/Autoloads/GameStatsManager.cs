@@ -60,5 +60,10 @@ public partial class GameStatsManager : Node
         return true;
     }
 
+    public void RestoreStats(int currency, int totalCatches)
+    {
+        Currency = currency;
+        TotalCatches = totalCatches;
+    }
     public int CatchesGained => TotalCatches - InitialCatches;
 }

@@ -17,14 +17,14 @@ config/icon="res://assets/sprites/icon.svg"
 
 [autoload]
 
+PauseManager="*uid://clhh3r0u0l56r"
 PauseMenu="*uid://btutm7w5c2c0q"
 LevelManager="*uid://cgp4we41xuuny"
 GameStatsManager="*uid://dqm7031wgyjha"
 UpgradesManager="*uid://3ciojui2v5s2"
-PauseManager="*uid://clhh3r0u0l56r"
+SaveManager="*uid://efehatq0xxsr"
 SceneManager="*uid://dhitiad5r6ml3"
 ScreenOverlayManager="*uid://drh5wernhi7vt"
-
 [display]
 
 window/stretch/mode="canvas_items"
