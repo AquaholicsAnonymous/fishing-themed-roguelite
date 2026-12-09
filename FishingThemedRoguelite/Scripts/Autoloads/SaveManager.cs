@@ -19,9 +19,9 @@ public partial class SaveManager : Node
         Instance = this;
     }
 
-    private string GetSavePath()
+    private string GetSavePath(int slot)
     {
-        return $"user://save{CurrentSlot}.json";
+        return $"user://save{slot}.json";
     }
 
     public void LoadSlot(int slot)
@@ -37,6 +37,41 @@ public partial class SaveManager : Node
 
         ApplySaveData(LoadGame());
     }
+
+    public bool HasSaveData(int slot)
+    {
+        if (slot < 1 || slot > 3)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(slot), slot, "Slot must be between 1 and 3.");
+        }
+
+        return Godot.FileAccess.FileExists(GetSavePath(slot));
+    }
+
+    public void DeleteSlot(int slot)
+    {
+        if (slot < 1 || slot > 3)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(slot), slot, "Slot must be between 1 and 3.");
+        }
+
+        string path = GetSavePath(slot);
+
+        if (!Godot.FileAccess.FileExists(path))
+        {
+            return;
+        }
+
+        Error error = DirAccess.RemoveAbsolute(path);
+
+        if (error != Error.Ok)
+        {
+            throw new IOException(
+                $"Failed to delete save file '{path}': {error}");
+        }
+    }    
 
     public void AutoSave()
     {
@@ -80,7 +115,7 @@ public partial class SaveManager : Node
 
         string json = JsonSerializer.Serialize(data, options);
 
-        string path = GetSavePath();
+        string path = GetSavePath(CurrentSlot);
 
         using var file = Godot.FileAccess.Open(
             path,
@@ -104,7 +139,7 @@ public partial class SaveManager : Node
 
     private SaveData LoadGame()
     {
-        string path = GetSavePath();
+        string path = GetSavePath(CurrentSlot);
 
         if (!Godot.FileAccess.FileExists(path))
         {
