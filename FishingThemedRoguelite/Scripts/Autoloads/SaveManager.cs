@@ -1,151 +1,151 @@
 using Godot;
 using System.Text.Json;
 using FishingThemedRoguelite.Systems;
+using System;
+using System.IO;
 
 namespace FishingThemedRoguelite.Autoloads;
 
 public partial class SaveManager : Node
 {
-	public static SaveManager Instance { get; private set; }
+    public static SaveManager Instance { get; private set; }
 
-	public int CurrentSlot { get; private set; } = 1;
+    public int CurrentSlot { get; private set; } = 1;
 
-	private bool _hasLoadedGame = false;
+    private bool _hasLoadedGame = false;
 
-	public override void _EnterTree()
-	{
-		Instance = this;
-	}
+    public override void _EnterTree()
+    {
+        Instance = this;
+    }
 
-	private string GetSavePath()
-	{
-		return $"user://save{CurrentSlot}.json";
-	}
+    private string GetSavePath()
+    {
+        return $"user://save{CurrentSlot}.json";
+    }
 
-	public bool LoadSlot(int slot)
-	{
-		if (slot < 1 || slot > 3)
-		{
-			return false;
-		}
+    public void LoadSlot(int slot)
+    {
+        if (slot < 1 || slot > 3)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(slot), slot, "Slot must be between 1 and 3.");
+        }
 
-		CurrentSlot = slot;
-		_hasLoadedGame = false;
+        CurrentSlot = slot;
+        _hasLoadedGame = false;
 
-		SaveData data = LoadGame();
+        ApplySaveData(LoadGame());
+    }
 
-		if (data == null)
-		{
-			return false;
-		}
+    public void AutoSave()
+    {
+        if (!_hasLoadedGame)
+        {
+            throw new InvalidOperationException(
+                "A game must be loaded before saving.");
+        }
 
-		ApplySaveData(data);
+        SaveGame();
+        _hasLoadedGame = false;
+    }
 
-		return true;
-	}
+    private SaveData CollectSaveData()
+    {
+        SaveData data = new SaveData();
 
-	public void AutoSave()
-	{
-		if (!_hasLoadedGame)
-		{
-			return;
-		}
+        data.Currency = GameStatsManager.Instance.Currency;
+        data.TotalCatches = GameStatsManager.Instance.TotalCatches;
 
-		SaveGame();
-		_hasLoadedGame = false;
-	}
+        data.RodStrength = UpgradesManager.Instance.GetLevel(UpgradeType.RodStrength);
+        data.HookStrength = UpgradesManager.Instance.GetLevel(UpgradeType.HookStrength);
+        data.ShopQuality = UpgradesManager.Instance.GetLevel(UpgradeType.ShopQuality);
 
-	private SaveData CollectSaveData()
-	{
-		SaveData data = new SaveData();
+        for (int i = 1; i <= 4; i++)
+        {
+            data.UnlockedLevels[i] = LevelManager.Instance.IsLevelUnlocked(i);
+        }
 
-		data.Currency = GameStatsManager.Instance.Currency;
-		data.TotalCatches = GameStatsManager.Instance.TotalCatches;
+        return data;
+    }
 
-		data.RodStrength = UpgradesManager.Instance.GetLevel(UpgradeType.RodStrength);
-		data.HookStrength = UpgradesManager.Instance.GetLevel(UpgradeType.HookStrength);
-		data.ShopQuality = UpgradesManager.Instance.GetLevel(UpgradeType.ShopQuality);
+    private void SaveGame()
+    {
+        SaveData data = CollectSaveData();
 
-		for (int i = 1; i <= 4; i++)
-		{
-			data.UnlockedLevels[i] = LevelManager.Instance.IsLevelUnlocked(i);
-		}
+        JsonSerializerOptions options = new()
+        {
+            WriteIndented = true
+        };
 
-		return data;
-	}
-	
-	private void SaveGame()
-	{
-		SaveData data = CollectSaveData();
+        string json = JsonSerializer.Serialize(data, options);
 
-		JsonSerializerOptions options = new()
-		{
-			WriteIndented = true
-		};
+        string path = GetSavePath();
 
-		string json = JsonSerializer.Serialize(data, options);
+        using var file = Godot.FileAccess.Open(
+            path,
+            Godot.FileAccess.ModeFlags.Write
+        );
 
-		using var file = Godot.FileAccess.Open(
-			GetSavePath(),
-			Godot.FileAccess.ModeFlags.Write
-		);
+        if (file == null)
+        {
+            throw new IOException(
+                $"Failed to open save file '{path}': {Godot.FileAccess.GetOpenError()}");
+        }
 
-		if (file == null)
-		{
-			GD.PrintErr("Failed to open save file.");
-			return;
-		}
+        if (!file.StoreString(json))
+        {
+            throw new IOException(
+                $"Failed to write save file '{path}': {file.GetError()}");
+        }
 
-		file.StoreString(json);
+        GD.Print("Game saved successfully!");
+    }
 
-		GD.Print("Game saved successfully!");
-	}
+    private SaveData LoadGame()
+    {
+        string path = GetSavePath();
 
-	private SaveData LoadGame()
-	{
-		string path = GetSavePath();
+        if (!Godot.FileAccess.FileExists(path))
+        {
+            GD.Print("No save file found.");
+            return new SaveData();
+        }
 
-		if (!Godot.FileAccess.FileExists(path))
-		{
-			GD.Print("No save file found.");
-			return new SaveData();
-		}
+        using var file = Godot.FileAccess.Open(
+            path,
+            Godot.FileAccess.ModeFlags.Read
+        );
 
-		using var file = Godot.FileAccess.Open(
-			path,
-			Godot.FileAccess.ModeFlags.Read
-		);
+        if (file == null)
+        {
+            GD.PrintErr("Failed to open save file.");
+            return null;
+        }
 
-		if (file == null)
-		{
-			GD.PrintErr("Failed to open save file.");
-			return null;
-		}
+        string json = file.GetAsText();
 
-		string json = file.GetAsText();
+        return JsonSerializer.Deserialize<SaveData>(json)
+            ?? throw new JsonException($"Save file '{path}' contains null.");
+    }
 
-		SaveData data = JsonSerializer.Deserialize<SaveData>(json);
+    private void ApplySaveData(SaveData data)
+    {
+        GameStatsManager.Instance.RestoreStats(
+            data.Currency,
+            data.TotalCatches
+        );
 
-		return data;
-	}
+        UpgradesManager.Instance.RestoreUpgrades(
+            data.RodStrength,
+            data.HookStrength,
+            data.ShopQuality
+        );
 
-	private void ApplySaveData(SaveData data)
-	{
-		GameStatsManager.Instance.RestoreStats(
-			data.Currency,
-			data.TotalCatches
-		);
+        LevelManager.Instance.RestoreLevels(
+            data.UnlockedLevels
+        );
 
-		UpgradesManager.Instance.RestoreUpgrades(
-			data.RodStrength,
-			data.HookStrength,
-			data.ShopQuality
-		);
-
-		LevelManager.Instance.RestoreLevels(
-			data.UnlockedLevels
-		);
-
-		_hasLoadedGame = true;
-	}
+        _hasLoadedGame = true;
+    }
 }
