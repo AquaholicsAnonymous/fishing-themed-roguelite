@@ -45,3 +45,29 @@ text = "Slot 3"
 custom_minimum_size = Vector2(300, 60)
 layout_mode = 2
 text = "Back"
+
+[node name="SlotOptions" type="VBoxContainer" parent="CenterContainer" unique_id=2047470520]
+visible = false
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterContainer/SlotOptions" unique_id=1121609639]
+layout_mode = 2
+text = "Slot 1"
+
+[node name="ContinueButton" type="Button" parent="CenterContainer/SlotOptions" unique_id=2134849036]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+text = "Continue"
+
+[node name="DeleteButton" type="Button" parent="CenterContainer/SlotOptions" unique_id=1796890365]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+text = "Delete
+"
+
+[node name="BackButton" type="Button" parent="CenterContainer/SlotOptions" unique_id=1662079015]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+text = "Back"
+
+[node name="DeleteConfirmation" type="ConfirmationDialog" parent="." unique_id=1329986911]

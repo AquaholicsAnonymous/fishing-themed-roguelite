@@ -2,8 +2,8 @@
 
 [ext_resource type="Theme" uid="uid://qaii8ct3eg7t" path="res://assets/themes/menu_theme.tres" id="1_1g8jr"]
 [ext_resource type="Script" uid="uid://c8jhkjbtm73ad" path="res://Scripts/UI/MainMenu.cs" id="2_m1kxf"]
-[ext_resource type="PackedScene" uid="uid://bwn0m4vi3blkx" path="res://scenes/ui/save_slot_menu.tscn" id="4_save"]
 [ext_resource type="PackedScene" uid="uid://8tcx4gphxpa5" path="res://scenes/ui/play_button.tscn" id="3_x2yvf"]
+[ext_resource type="PackedScene" uid="uid://bwn0m4vi3blkx" path="res://scenes/ui/save_slot_menu.tscn" id="4_save"]
 
 [node name="MainMenu" type="Control" unique_id=305687297]
 layout_mode = 3
@@ -21,6 +21,7 @@ script = ExtResource("2_m1kxf")
 GameScreenPath = "uid://d04iphpirleet"
 
 [node name="SaveSlotMenu" parent="." unique_id=260814247 instance=ExtResource("4_save")]
+layout_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=899153469]
 layout_mode = 0
