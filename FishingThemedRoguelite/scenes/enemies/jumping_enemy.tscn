@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b5qac3myl80no" path="res://assets/sprites/icon.svg" id="1_5s56c"]
 [ext_resource type="Script" uid="uid://b5p5akplo4ox6" path="res://Scripts/Entities/JumpingEnemy.cs" id="1_jkhum"]
+[ext_resource type="Script" uid="uid://d2wvql413l14q" path="res://Scripts/Components/EnemyHealth.cs" id="3_p52ew"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
 radius = 32.0
@@ -25,3 +26,6 @@ collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea" unique_id=303480026]
 shape = SubResource("CircleShape2D_13qdw")
+
+[node name="EnemyHealth" type="Node" parent="." unique_id=1768700754]
+script = ExtResource("3_p52ew")
