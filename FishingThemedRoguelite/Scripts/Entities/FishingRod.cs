@@ -7,6 +7,9 @@ namespace FishingThemedRoguelite.Entities;
 
 public partial class FishingRod : Node2D
 {
+	[Export] public Player PlayerNode { get; set; }
+	[Export] public Node2D ProjectileContainer { get; set; }
+
 	[Export] public int BaseMeleeDamage = 1;
 	[Export] public int DamagePerRodLevel = 1;
 
@@ -21,7 +24,6 @@ public partial class FishingRod : Node2D
 	[Export] public float CastCooldown = 0.6f;
 	[Export] public PackedScene HookScene;
 
-	private Player _player;
 	private HookProjectile _activeHook;
 
 	private readonly HashSet<ulong> _hitEnemies = new();
@@ -44,8 +46,19 @@ public partial class FishingRod : Node2D
 
 	public override void _Ready()
 	{
-		_player = GetParent<Player>();
 		ZIndex = 5;
+
+		if (!GodotObject.IsInstanceValid(PlayerNode) ||
+			!GodotObject.IsInstanceValid(ProjectileContainer))
+		{
+			GD.PushError(
+				$"{GetPath()}: assign Player Node and Projectile Container in the Inspector."
+			);
+
+			SetPhysicsProcess(false);
+			SetProcessUnhandledInput(false);
+			return;
+		}
 
 		HookScene ??= GD.Load<PackedScene>(
 			"res://scenes/projectiles/hook_projectile.tscn");
@@ -56,14 +69,18 @@ public partial class FishingRod : Node2D
 		if (input.IsActionPressed("melee_attack"))
 		{
 			if (CanStartAttack() && _cooldownLeft <= 0f)
+			{
 				_attackRequested = true;
+			}
 
 			GetViewport().SetInputAsHandled();
 		}
 		else if (input.IsActionPressed("cast_attack"))
 		{
 			if (CanStartAttack() && _castCooldownLeft <= 0f)
+			{
 				_castRequested = true;
+			}
 
 			GetViewport().SetInputAsHandled();
 		}
@@ -71,8 +88,9 @@ public partial class FishingRod : Node2D
 
 	private bool CanStartAttack()
 	{
-		return _player.IsPlayerMovable &&
-			!_player.IsDashing &&
+		return GodotObject.IsInstanceValid(PlayerNode) &&
+			PlayerNode.IsPlayerMovable &&
+			!PlayerNode.IsDashing &&
 			!_isSwinging &&
 			!HasActiveHook;
 	}
@@ -84,7 +102,9 @@ public partial class FishingRod : Node2D
 		_cooldownLeft = Mathf.Max(0f, _cooldownLeft - dt);
 		_castCooldownLeft = Mathf.Max(0f, _castCooldownLeft - dt);
 
-		if (!_player.IsPlayerMovable || _player.IsDashing)
+		if (!GodotObject.IsInstanceValid(PlayerNode) ||
+			!PlayerNode.IsPlayerMovable ||
+			PlayerNode.IsDashing)
 		{
 			_attackRequested = false;
 			_castRequested = false;
@@ -98,7 +118,9 @@ public partial class FishingRod : Node2D
 			_attackRequested = false;
 
 			if (CanStartAttack() && _cooldownLeft <= 0f)
+			{
 				BeginSwing();
+			}
 		}
 
 		if (_castRequested)
@@ -106,7 +128,9 @@ public partial class FishingRod : Node2D
 			_castRequested = false;
 
 			if (CanStartAttack() && _castCooldownLeft <= 0f)
+			{
 				Cast();
+			}
 		}
 
 		if (_isSwinging)
@@ -169,8 +193,13 @@ public partial class FishingRod : Node2D
 
 	private void Cast()
 	{
-		if (HookScene == null)
+		if (HookScene == null ||
+			!GodotObject.IsInstanceValid(ProjectileContainer) ||
+			!ProjectileContainer.IsInsideTree() ||
+			ProjectileContainer.IsQueuedForDeletion())
+		{
 			return;
+		}
 
 		Vector2 direction = Vector2.Right.Rotated(GetAimAngle());
 
@@ -181,9 +210,9 @@ public partial class FishingRod : Node2D
 		);
 
 		_activeHook = HookScene.Instantiate<HookProjectile>();
-		_activeHook.Initialize(_player, direction, damage);
+		_activeHook.Initialize(PlayerNode, direction, damage);
 
-		_player.GetParent().AddChild(_activeHook);
+		ProjectileContainer.AddChild(_activeHook);
 		_activeHook.GlobalPosition = GlobalPosition;
 
 		_rodAngle = direction.Angle();
@@ -232,7 +261,9 @@ public partial class FishingRod : Node2D
 		}
 
 		if (progress >= 1f)
+		{
 			_isSwinging = false;
+		}
 	}
 
 	private void CheckSwingHits(float angle)
@@ -256,25 +287,31 @@ public partial class FishingRod : Node2D
 			CollisionMask = 1,
 			Exclude = new Godot.Collections.Array<Rid>
 			{
-				_player.GetRid()
+				PlayerNode.GetRid()
 			}
 		};
 
 		foreach (var hit in GetWorld2D().DirectSpaceState.IntersectShape(query, 64))
 		{
 			if (hit["collider"].AsGodotObject() is not PhysicsBody2D body)
+			{
 				continue;
+			}
 
 			EnemyHealth health =
 				body.GetNodeOrNull<EnemyHealth>("EnemyHealth");
 
 			if (health == null || health.IsDead || health.IsInvulnerable)
+			{
 				continue;
+			}
 
 			ulong id = body.GetInstanceId();
 
 			if (_hitEnemies.Contains(id) || !HasClearPath(body))
+			{
 				continue;
+			}
 
 			_hitEnemies.Add(id);
 			health.TakeDamage(_swingDamage);
@@ -291,7 +328,7 @@ public partial class FishingRod : Node2D
 		query.CollisionMask = 1;
 		query.Exclude = new Godot.Collections.Array<Rid>
 		{
-			_player.GetRid()
+			PlayerNode.GetRid()
 		};
 
 		var hit = GetWorld2D().DirectSpaceState.IntersectRay(query);
