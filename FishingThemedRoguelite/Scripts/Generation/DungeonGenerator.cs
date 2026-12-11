@@ -134,7 +134,7 @@ public partial class DungeonGenerator : Node2D
 
             Rect2 trigger = WorldRectangle(
                 _rooms[encounter.RoomIndex]
-            ).Grow(-64f);
+            );
 
             if (!trigger.HasPoint(playerPosition))
             {
@@ -545,7 +545,7 @@ public partial class DungeonGenerator : Node2D
             int outsideX = left ? edgeX - 1 : edgeX;
 
             position = new Vector2(
-                edgeX * CellSize,
+                edgeX * CellSize + (left ? -CellSize : CellSize),
                 (center.Y + 0.5f) * CellSize
             );
 
@@ -568,7 +568,7 @@ public partial class DungeonGenerator : Node2D
 
             position = new Vector2(
                 (center.X + 0.5f) * CellSize,
-                edgeY * CellSize
+                edgeY * CellSize + (above ? -CellSize : CellSize)
             );
 
             horizontal = true;
