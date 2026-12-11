@@ -30,8 +30,11 @@ script = ExtResource("1_n87rw")
 _mainMenu = ExtResource("2_8uki6")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1364564277]
-offset_right = 1152.0
-offset_bottom = 648.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0, 0, 0, 0.60784316)
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1878438769]

@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dku6ffciby1h6" path="res://scenes/ui/upgrade_shop.tscn" id="7_ykqrv"]
 [ext_resource type="PackedScene" uid="uid://bbl3txgrhxupo" path="res://scenes/ui/shop_screen.tscn" id="8_ygaan"]
 [ext_resource type="PackedScene" uid="uid://c33lbrgyxcmdu" path="res://scenes/backgrounds/hub_background.tscn" id="10_hp1k5"]
+[ext_resource type="PackedScene" uid="uid://dptqg1amt0u0q" path="res://scenes/backgrounds/hub_signs.tscn" id="10_y54s7"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jk410"]
 radius = 32.0
@@ -27,6 +28,14 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_htmvv"]
 size = Vector2(41.726494, 49.38307)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fpd3v"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5nu4a"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_liefp"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_2g4ib"]
 
 [node name="GameScreen" type="Node2D" unique_id=1348434135]
 
@@ -144,6 +153,27 @@ vertical_alignment = 1
 [node name="HubBackground" parent="." unique_id=1987160150 instance=ExtResource("10_hp1k5")]
 z_index = -1
 metadata/_edit_lock_ = true
+
+[node name="HubSigns" parent="." unique_id=730937915 instance=ExtResource("10_y54s7")]
+
+[node name="ScreenBounds" type="StaticBody2D" parent="." unique_id=1391076252]
+
+[node name="Top" type="CollisionShape2D" parent="ScreenBounds" unique_id=911908457]
+rotation = 3.1415927
+shape = SubResource("WorldBoundaryShape2D_fpd3v")
+
+[node name="Bottom" type="CollisionShape2D" parent="ScreenBounds" unique_id=1507438343]
+position = Vector2(0, 648)
+shape = SubResource("WorldBoundaryShape2D_5nu4a")
+
+[node name="Right" type="CollisionShape2D" parent="ScreenBounds" unique_id=780802479]
+position = Vector2(1152, 0)
+rotation = -1.5707964
+shape = SubResource("WorldBoundaryShape2D_liefp")
+
+[node name="Left" type="CollisionShape2D" parent="ScreenBounds" unique_id=1282988694]
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_2g4ib")
 
 [connection signal="body_entered" from="AreaSelection" to="AreaSelection" method="OnBodyEntered"]
 [connection signal="body_exited" from="AreaSelection" to="AreaSelection" method="OnBodyExited"]

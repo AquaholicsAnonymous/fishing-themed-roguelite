@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bwn0m4vi3blkx"]
 
 [ext_resource type="Script" uid="uid://ca7vi4itvf1l5" path="res://Scripts/UI/SaveSlotMenu.cs" id="1_jt7ac"]
+[ext_resource type="Theme" uid="uid://qaii8ct3eg7t" path="res://assets/themes/menu_theme.tres" id="2_28ayk"]
 
 [node name="SaveSlotMenu" type="Control" unique_id=612219648]
 layout_mode = 3
@@ -24,7 +25,9 @@ layout_mode = 2
 
 [node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=591809835]
 layout_mode = 2
+theme_override_font_sizes/font_size = 30
 text = "Select Save Slot"
+horizontal_alignment = 1
 
 [node name="Slot1Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=374519206]
 custom_minimum_size = Vector2(300, 60)
@@ -52,7 +55,9 @@ layout_mode = 2
 
 [node name="Title" type="Label" parent="CenterContainer/SlotOptions" unique_id=1121609639]
 layout_mode = 2
+theme_override_font_sizes/font_size = 30
 text = "Slot 1"
+horizontal_alignment = 1
 
 [node name="ContinueButton" type="Button" parent="CenterContainer/SlotOptions" unique_id=2134849036]
 custom_minimum_size = Vector2(300, 60)
@@ -71,3 +76,8 @@ layout_mode = 2
 text = "Back"
 
 [node name="DeleteConfirmation" type="ConfirmationDialog" parent="." unique_id=1329986911]
+oversampling_override = 1.0
+position = Vector2i(0, 36)
+size = Vector2i(300, 300)
+borderless = true
+theme = ExtResource("2_28ayk")

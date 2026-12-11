@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dptqg1amt0u0q"]
+
+[ext_resource type="TileSet" uid="uid://gsk5tocgq6nk" path="res://assets/tilesets/SewerTileset.tres" id="1_1l6iw"]
+
+[node name="HubSigns" type="TileMapLayer" unique_id=730937915]
+tile_map_data = PackedByteArray(0, 0, 8, 0, 2, 0, 0, 0, 4, 0, 13, 0, 0, 0, 1, 0, 6, 0, 0, 0, 2, 0, 13, 0, 0, 0, 17, 0, 6, 0, 0, 0, 0, 0, 13, 0, 0, 0)
+tile_set = ExtResource("1_1l6iw")
