@@ -357,19 +357,34 @@ public partial class Boss : CharacterBody2D
         );
     }
 
+    public static int? CalculateDefeatReward(int previousHealth, int remainingHealth, int catchReward)
+    {
+        if (previousHealth > 0 && remainingHealth <= 0)
+        {
+            return catchReward;
+        }
+
+        return null;
+    }
+
     public void TakeDamage(int amount)
     {
-        if (amount <= 0 || _health.CurrentHealth <= 0)
+        int previousHealth = _health.CurrentHealth;
+
+        if (amount <= 0 || previousHealth <= 0)
         {
             return;
         }
 
         _health.CurrentHealth = HealthComponent.CalculateRemainingHealth(
-            _health.CurrentHealth, amount);
+            previousHealth, amount);
 
-        if (_health.CurrentHealth <= 0)
+        int? reward = CalculateDefeatReward(
+            previousHealth, _health.CurrentHealth, CatchReward);
+
+        if (reward is int catches)
         {
-            for (int i = 0; i < CatchReward; i++)
+            for (int i = 0; i < catches; i++)
             {
                 GameStatsManager.Instance.RegisterCatch();
             }
