@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bdwv03ajo0xra"]
 
 [ext_resource type="Script" uid="uid://biwtb3mojjybv" path="res://Scripts/Entities/Boss.cs" id="1_ub7yk"]
-[ext_resource type="Script" uid="uid://fw2big824358" path="res://Scripts/Components/HealthComponent.cs" id="3_yye4w"]
+[ext_resource type="Script" uid="uid://d2wvql413l14q" path="res://Scripts/Components/EnemyHealth.cs" id="2_ub7yk"]
+[ext_resource type="Script" uid="uid://bbmr25mbv63w6" path="res://Scripts/Components/CatchDrop.cs" id="3_ian0n"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_htmvv"]
 
@@ -24,10 +25,18 @@ texture = SubResource("CompressedTexture2D_3uc6t")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=985423115]
 shape = SubResource("CircleShape2D_htmvv")
 
-[node name="HealthComponent" type="Node" parent="." unique_id=419124629]
-script = ExtResource("3_yye4w")
-
 [node name="DetectionArea" type="Area2D" parent="." unique_id=1390585241]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1070679675]
 shape = SubResource("CircleShape2D_jk410")
+
+[node name="EnemyHealth" type="Node" parent="." unique_id=2084297554]
+script = ExtResource("2_ub7yk")
+MaxHealth = 20
+
+[node name="CatchDrop" type="Node" parent="." unique_id=936401797 node_paths=PackedStringArray("HealthNode", "EnemyNode")]
+script = ExtResource("3_ian0n")
+HealthNode = NodePath("../EnemyHealth")
+EnemyNode = NodePath("..")
+MinimumCatches = 3
+MaximumCatches = 5

@@ -2,12 +2,14 @@ using FishingThemedRoguelite.Components;
 using FishingThemedRoguelite.Systems;
 using Godot;
 using System.Collections.Generic;
-using FishingThemedRoguelite.Autoloads;
 
 namespace FishingThemedRoguelite.Entities;
 
 public partial class Boss : CharacterBody2D
 {
+    [Export] public Player PlayerNode { get; set; }
+    [Export] public GameLoop GameLoopNode { get; set; }
+
     [Export] public int StartingHealth = 20;
     [Export] public float Speed = 150f;
     [Export] public int ContactDamage = 1;
@@ -20,7 +22,7 @@ public partial class Boss : CharacterBody2D
     [Export] public float JumpHeight = 100f;
     [Export] public float RecoveryTime = 1.1f;
     [Export] public int LandingDamage = 1;
-    [Export] public int CatchReward = 5;
+
     private enum State
     {
         Moving,
@@ -32,7 +34,7 @@ public partial class Boss : CharacterBody2D
     private State _state = State.Moving;
     private float _timer;
     private Vector2 _landingPosition;
-    private HealthComponent _health;
+    private EnemyHealth _health;
     private Player _player;
     private GameLoop _gameLoop;
     private Area2D _detectionArea;
@@ -45,11 +47,35 @@ public partial class Boss : CharacterBody2D
     private CollisionShape2D _bodyShape;
     private readonly List<PhysicsBody2D> _jumpExceptions = new();
 
+    public override void _EnterTree()
+    {
+        EnemyHealth health = GetNodeOrNull<EnemyHealth>("EnemyHealth");
+
+        if (health != null)
+        {
+            health.MaxHealth = Mathf.Max(1, StartingHealth);
+        }
+    }
+
     public override void _Ready()
     {
-        _gameLoop = GetParent<GameLoop>();
-        _player = _gameLoop.GetNode<Player>("Player");
-        _health = GetNode<HealthComponent>("HealthComponent");
+        _gameLoop = GameLoopNode;
+        _player = PlayerNode;
+        _health = GetNodeOrNull<EnemyHealth>("EnemyHealth");
+
+        if (!GodotObject.IsInstanceValid(_gameLoop) ||
+            !GodotObject.IsInstanceValid(_player) ||
+            _health == null)
+        {
+            GD.PushError(
+                $"{GetPath()}: assign Player Node and Game Loop Node, " +
+                "and add the EnemyHealth child."
+            );
+
+            SetPhysicsProcess(false);
+            return;
+        }
+
         _detectionArea = GetNode<Area2D>("DetectionArea");
         _orbScene = GD.Load<PackedScene>("res://scenes/enemies/enemy_orb.tscn");
         _visual = GetNode<Sprite2D>("Visual");
@@ -58,9 +84,12 @@ public partial class Boss : CharacterBody2D
 
         _detectionArea.BodyEntered += OnBodyEntered;
 
-        _health.CurrentHealth = StartingHealth;
-
         MotionMode = MotionModeEnum.Floating;
+    }
+
+    public void Activate()
+    {
+        _isActive = true;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -211,7 +240,8 @@ public partial class Boss : CharacterBody2D
         KinematicCollision2D hit =
             MoveAndCollide(nextPosition - GlobalPosition);
 
-        _visual.Position = _visualStart + Vector2.Up * Mathf.Sin(progress * Mathf.Pi) * JumpHeight;
+        _visual.Position = _visualStart +
+            Vector2.Up * Mathf.Sin(progress * Mathf.Pi) * JumpHeight;
 
         if (progress >= 1f || hit != null)
         {
@@ -277,8 +307,6 @@ public partial class Boss : CharacterBody2D
 
     private void BeginJumpCollisionExceptions()
     {
-        _jumpExceptions.Clear();
-
         foreach (Node node in _gameLoop.FindChildren(
             "*", "CharacterBody2D", true, false))
         {
@@ -359,23 +387,9 @@ public partial class Boss : CharacterBody2D
 
     public void TakeDamage(int amount)
     {
-        if (amount <= 0 || _health.CurrentHealth <= 0)
+        if (GodotObject.IsInstanceValid(_health))
         {
-            return;
-        }
-
-        _health.CurrentHealth = HealthComponent.CalculateRemainingHealth(
-            _health.CurrentHealth, amount);
-
-        if (_health.CurrentHealth <= 0)
-        {
-            for (int i = 0; i < CatchReward; i++)
-            {
-                GameStatsManager.Instance.RegisterCatch();
-            }
-
-            _gameLoop.WinGame();
-            QueueFree();
+            _health.TakeDamage(amount);
         }
     }
 }

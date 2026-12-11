@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bvg108kvmvgb1"]
+
+[ext_resource type="Script" uid="uid://bysytto18ncj1" path="res://Scripts/Entities/Enemy.cs" id="1_k65hr"]
+[ext_resource type="Texture2D" uid="uid://b5qac3myl80no" path="res://assets/sprites/icon.svg" id="2_kp7kl"]
+[ext_resource type="Script" uid="uid://d2wvql413l14q" path="res://Scripts/Components/EnemyHealth.cs" id="3_ahp6d"]
+[ext_resource type="Script" uid="uid://bbmr25mbv63w6" path="res://Scripts/Components/CatchDrop.cs" id="4_kp7kl"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g34oh"]
+radius = 28.0
+height = 56.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_17ir4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_kp7kl")
+}],
+"loop": 1,
+"name": &"Sample",
+"speed": 5.0
+}]
+
+[node name="Enemy" type="CharacterBody2D" unique_id=195369234]
+script = ExtResource("1_k65hr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1598798695]
+shape = SubResource("CapsuleShape2D_g34oh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1395966549]
+self_modulate = Color(1, 0.03137255, 0.03137255, 1)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_17ir4")
+animation = &"Sample"
+
+[node name="EnemyHealth" type="Node" parent="." unique_id=601950812]
+script = ExtResource("3_ahp6d")
+
+[node name="CatchDrop" type="Node" parent="." unique_id=1631233401 node_paths=PackedStringArray("HealthNode", "EnemyNode")]
+script = ExtResource("4_kp7kl")
+HealthNode = NodePath("../EnemyHealth")
+EnemyNode = NodePath("..")

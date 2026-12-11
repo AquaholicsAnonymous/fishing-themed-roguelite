@@ -3,9 +3,10 @@
 [ext_resource type="Script" uid="uid://bh3rdh724278" path="res://Scripts/Entities/RangedEnemy.cs" id="1_k7uv6"]
 [ext_resource type="Texture2D" uid="uid://b5qac3myl80no" path="res://assets/sprites/icon.svg" id="1_tegwr"]
 [ext_resource type="Script" uid="uid://d2wvql413l14q" path="res://Scripts/Components/EnemyHealth.cs" id="3_d5ppq"]
+[ext_resource type="Script" uid="uid://bbmr25mbv63w6" path="res://Scripts/Components/CatchDrop.cs" id="4_yiki0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
-radius = 32.0
+radius = 28.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_13qdw"]
 radius = 36.0
@@ -29,3 +30,8 @@ shape = SubResource("CircleShape2D_13qdw")
 
 [node name="EnemyHealth" type="Node" parent="." unique_id=61115738]
 script = ExtResource("3_d5ppq")
+
+[node name="CatchDrop" type="Node" parent="." unique_id=292035326 node_paths=PackedStringArray("HealthNode", "EnemyNode")]
+script = ExtResource("4_yiki0")
+HealthNode = NodePath("../EnemyHealth")
+EnemyNode = NodePath("..")
