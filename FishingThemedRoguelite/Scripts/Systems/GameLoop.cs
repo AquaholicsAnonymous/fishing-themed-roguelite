@@ -68,6 +68,10 @@ public partial class GameLoop : Node2D
         {
             _isReturningToHub = true;
             _player.IsPlayerMovable = false;
+            
+            int catchesGained = GameStatsManager.Instance.CatchesGained;
+            int catchesLost = (int)(catchesGained * 0.3);
+            GameStatsManager.Instance.SubtractCatches(catchesLost);
 
             Callable.From(ShowDeathScreen).CallDeferred();
         }

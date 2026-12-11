@@ -60,6 +60,15 @@ public partial class GameStatsManager : Node
         return true;
     }
 
+    public void SubtractCatches(int amount)
+    {
+        if(amount >= TotalCatches)
+        {
+            TotalCatches = 0;
+        }
+        TotalCatches -= amount;
+    }
+
     public void RestoreStats(int currency, int totalCatches)
     {
         Currency = currency;
