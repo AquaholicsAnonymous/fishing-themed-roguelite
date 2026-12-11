@@ -66,8 +66,9 @@ visible = false
 PlayerNode = NodePath("../Player")
 GameLoopNode = NodePath("..")
 
-[node name="BossRoomController" type="Node2D" parent="." unique_id=576972575 node_paths=PackedStringArray("PlayerNode", "GameLoopNode")]
+[node name="BossRoomController" type="Node2D" parent="." unique_id=576972575 node_paths=PackedStringArray("DungeonNode", "PlayerNode", "GameLoopNode")]
 script = ExtResource("14_2lmcy")
+DungeonNode = NodePath("../DungeonGenerator")
 PlayerNode = NodePath("../Player")
 GameLoopNode = NodePath("..")
 BossScene = ExtResource("8_pn3ya")
