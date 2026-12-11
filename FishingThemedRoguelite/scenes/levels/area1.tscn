@@ -6,11 +6,15 @@
 [ext_resource type="Script" uid="uid://fw2big824358" path="res://Scripts/Components/HealthComponent.cs" id="3_g34oh"]
 [ext_resource type="PackedScene" uid="uid://cvwdw428wym1h" path="res://scenes/weapons/fishing_rod.tscn" id="4_4nwhv"]
 [ext_resource type="PackedScene" uid="uid://dxpu37s0hwbp6" path="res://scenes/ui/hud.tscn" id="4_17ir4"]
-[ext_resource type="Script" uid="uid://bysytto18ncj1" path="res://Scripts/Entities/Enemy.cs" id="4_85pk6"]
-[ext_resource type="Script" uid="uid://d2wvql413l14q" path="res://Scripts/Components/EnemyHealth.cs" id="6_taru7"]
 [ext_resource type="PackedScene" uid="uid://cqao2smd6rv02" path="res://scenes/ui/death_screen.tscn" id="7_cahee"]
 [ext_resource type="PackedScene" uid="uid://bdwv03ajo0xra" path="res://scenes/enemies/boss.tscn" id="8_pn3ya"]
 [ext_resource type="PackedScene" uid="uid://duhalr0lwfl0v" path="res://scenes/ui/win_screen.tscn" id="9_327wu"]
+[ext_resource type="Script" uid="uid://cckihks8io8uw" path="res://Scripts/Generation/DungeonGenerator.cs" id="9_lfita"]
+[ext_resource type="PackedScene" uid="uid://bvg108kvmvgb1" path="res://scenes/enemies/chasing_enemy.tscn" id="10_7nope"]
+[ext_resource type="PackedScene" uid="uid://bynrapdn8tqk2" path="res://scenes/enemies/ranged_enemy.tscn" id="11_6qrwl"]
+[ext_resource type="PackedScene" uid="uid://doahpwe067h08" path="res://scenes/enemies/jumping_enemy.tscn" id="12_odkxp"]
+[ext_resource type="PackedScene" uid="uid://blbf0yrm64dw" path="res://scenes/world/room_barrier.tscn" id="13_7or40"]
+[ext_resource type="Script" uid="uid://cnsrf1qag5y3g" path="res://Scripts/Generation/BossRoomController.cs" id="14_2lmcy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g34oh"]
 radius = 32.0
@@ -42,25 +46,12 @@ scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_17ir4")
 animation = &"Sample"
 
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=357957317]
+zoom = Vector2(0.8, 0.8)
+
 [node name="FishingRod" parent="Player" unique_id=1647425004 node_paths=PackedStringArray("PlayerNode", "ProjectileContainer") instance=ExtResource("4_4nwhv")]
 PlayerNode = NodePath("..")
 ProjectileContainer = NodePath("../..")
-
-[node name="Enemy" type="CharacterBody2D" parent="." unique_id=1807558275]
-position = Vector2(300, 200)
-script = ExtResource("4_85pk6")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=463013741]
-shape = SubResource("CapsuleShape2D_g34oh")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemy" unique_id=1970499534]
-self_modulate = Color(1, 0.03137255, 0.03137255, 1)
-scale = Vector2(0.5, 0.5)
-sprite_frames = SubResource("SpriteFrames_17ir4")
-animation = &"Sample"
-
-[node name="EnemyHealth" type="Node" parent="Enemy" unique_id=350493818]
-script = ExtResource("6_taru7")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1562913277]
 script = ExtResource("3_g34oh")
@@ -70,9 +61,25 @@ script = ExtResource("3_g34oh")
 [node name="DeathScreen" parent="." unique_id=790041072 instance=ExtResource("7_cahee")]
 visible = false
 
-[node name="Boss" parent="." unique_id=732644481 instance=ExtResource("8_pn3ya")]
-position = Vector2(900, 200)
-
 [node name="WinScreen" parent="." unique_id=675134195 instance=ExtResource("9_327wu")]
 process_mode = 2
 visible = false
+
+[node name="DungeonGenerator" type="Node2D" parent="." unique_id=154789759 node_paths=PackedStringArray("PlayerNode", "GameLoopNode")]
+script = ExtResource("9_lfita")
+PlayerNode = NodePath("../Player")
+GameLoopNode = NodePath("..")
+RoomCount = 8
+PitRoomChance = 1.0
+ChasingEnemyScene = ExtResource("10_7nope")
+RangedEnemyScene = ExtResource("11_6qrwl")
+JumpingEnemyScene = ExtResource("12_odkxp")
+BarrierScene = ExtResource("13_7or40")
+
+[node name="BossRoomController" type="Node2D" parent="." unique_id=576972575 node_paths=PackedStringArray("DungeonNode", "PlayerNode", "GameLoopNode")]
+script = ExtResource("14_2lmcy")
+DungeonNode = NodePath("../DungeonGenerator")
+PlayerNode = NodePath("../Player")
+GameLoopNode = NodePath("..")
+BossScene = ExtResource("8_pn3ya")
+BarrierScene = ExtResource("13_7or40")

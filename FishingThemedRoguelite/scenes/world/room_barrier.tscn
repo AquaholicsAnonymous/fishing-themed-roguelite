@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://blbf0yrm64dw"]
+
+[ext_resource type="Script" uid="uid://dn67h68ghamhw" path="res://Scripts/Generation/RoomBarrier.cs" id="1_y4duo"]
+
+[node name="RoomBarrier" type="StaticBody2D" unique_id=1698798930]
+script = ExtResource("1_y4duo")
