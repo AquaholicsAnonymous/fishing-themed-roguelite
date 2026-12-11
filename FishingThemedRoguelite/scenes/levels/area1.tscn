@@ -9,10 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cqao2smd6rv02" path="res://scenes/ui/death_screen.tscn" id="7_cahee"]
 [ext_resource type="PackedScene" uid="uid://bdwv03ajo0xra" path="res://scenes/enemies/boss.tscn" id="8_pn3ya"]
 [ext_resource type="PackedScene" uid="uid://duhalr0lwfl0v" path="res://scenes/ui/win_screen.tscn" id="9_327wu"]
-[ext_resource type="Script" uid="uid://cckihks8io8uw" path="res://Scripts/Generation/DungeonGenerator.cs" id="9_lfita"]
-[ext_resource type="PackedScene" uid="uid://bvg108kvmvgb1" path="res://scenes/enemies/chasing_enemy.tscn" id="10_7nope"]
-[ext_resource type="PackedScene" uid="uid://bynrapdn8tqk2" path="res://scenes/enemies/ranged_enemy.tscn" id="11_6qrwl"]
-[ext_resource type="PackedScene" uid="uid://doahpwe067h08" path="res://scenes/enemies/jumping_enemy.tscn" id="12_odkxp"]
+[ext_resource type="PackedScene" uid="uid://bm3tey6r5ofsf" path="res://scenes/levels/dungeon_generator.tscn" id="9_taru7"]
 [ext_resource type="PackedScene" uid="uid://blbf0yrm64dw" path="res://scenes/world/room_barrier.tscn" id="13_7or40"]
 [ext_resource type="Script" uid="uid://cnsrf1qag5y3g" path="res://Scripts/Generation/BossRoomController.cs" id="14_2lmcy"]
 
@@ -42,6 +39,7 @@ script = ExtResource("1_e1wa2")
 shape = SubResource("CapsuleShape2D_g34oh")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=2127198327]
+position = Vector2(-4, 0)
 sprite_frames = SubResource("SpriteFrames_17ir4")
 animation = &"new_animation"
 
@@ -64,20 +62,12 @@ visible = false
 process_mode = 2
 visible = false
 
-[node name="DungeonGenerator" type="Node2D" parent="." unique_id=154789759 node_paths=PackedStringArray("PlayerNode", "GameLoopNode")]
-script = ExtResource("9_lfita")
+[node name="DungeonGenerator" parent="." unique_id=1360380779 node_paths=PackedStringArray("PlayerNode", "GameLoopNode") instance=ExtResource("9_taru7")]
 PlayerNode = NodePath("../Player")
 GameLoopNode = NodePath("..")
-RoomCount = 8
-PitRoomChance = 1.0
-ChasingEnemyScene = ExtResource("10_7nope")
-RangedEnemyScene = ExtResource("11_6qrwl")
-JumpingEnemyScene = ExtResource("12_odkxp")
-BarrierScene = ExtResource("13_7or40")
 
-[node name="BossRoomController" type="Node2D" parent="." unique_id=576972575 node_paths=PackedStringArray("DungeonNode", "PlayerNode", "GameLoopNode")]
+[node name="BossRoomController" type="Node2D" parent="." unique_id=576972575 node_paths=PackedStringArray("PlayerNode", "GameLoopNode")]
 script = ExtResource("14_2lmcy")
-DungeonNode = NodePath("../DungeonGenerator")
 PlayerNode = NodePath("../Player")
 GameLoopNode = NodePath("..")
 BossScene = ExtResource("8_pn3ya")

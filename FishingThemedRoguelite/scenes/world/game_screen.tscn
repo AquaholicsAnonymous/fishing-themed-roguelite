@@ -50,6 +50,7 @@ script = ExtResource("2_ygaan")
 shape = SubResource("CapsuleShape2D_jk410")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1936596147]
+position = Vector2(-5, -2)
 sprite_frames = SubResource("SpriteFrames_htmvv")
 animation = &"new_animation"
 
