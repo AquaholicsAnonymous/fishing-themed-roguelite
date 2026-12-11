@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://44h87gm3tjxq" path="res://Scripts/Systems/GameLoop.cs" id="1_17ir4"]
 [ext_resource type="Script" uid="uid://ccpk3u5pfg21w" path="res://Scripts/Entities/Player.cs" id="1_e1wa2"]
-[ext_resource type="Texture2D" uid="uid://b5qac3myl80no" path="res://assets/sprites/icon.svg" id="2_43akg"]
+[ext_resource type="Texture2D" uid="uid://dqox6pqtbdwt1" path="res://assets/sprites/CatCharacter.png" id="3_7nope"]
 [ext_resource type="Script" uid="uid://fw2big824358" path="res://Scripts/Components/HealthComponent.cs" id="3_g34oh"]
 [ext_resource type="PackedScene" uid="uid://cvwdw428wym1h" path="res://scenes/weapons/fishing_rod.tscn" id="4_4nwhv"]
 [ext_resource type="PackedScene" uid="uid://dxpu37s0hwbp6" path="res://scenes/ui/hud.tscn" id="4_17ir4"]
@@ -18,16 +18,16 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g34oh"]
 radius = 32.0
-height = 64.0
+height = 126.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_17ir4"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_43akg")
+"texture": ExtResource("3_7nope")
 }],
 "loop": 1,
-"name": &"Sample",
+"name": &"new_animation",
 "speed": 5.0
 }]
 
@@ -42,9 +42,8 @@ script = ExtResource("1_e1wa2")
 shape = SubResource("CapsuleShape2D_g34oh")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=2127198327]
-scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_17ir4")
-animation = &"Sample"
+animation = &"new_animation"
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=357957317]
 zoom = Vector2(0.8, 0.8)
