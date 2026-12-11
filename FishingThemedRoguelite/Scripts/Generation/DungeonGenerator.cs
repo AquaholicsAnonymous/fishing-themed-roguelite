@@ -34,6 +34,61 @@ public partial class DungeonGenerator : Node2D
     [Export] public float SpawnDistanceFromPlayer = 200f;
     [Export] public float EnemySpawnSpacing = 96f;
 
+    [ExportGroup("TileMap Layers")]
+    [Export] public TileMapLayer FloorLayer { get; set; }
+    [Export] public TileMapLayer WallLayer { get; set; }
+    [Export] public TileMapLayer WallTopLayer { get; set; }
+    [Export] public TileMapLayer ObstacleLayer { get; set; }
+
+    [ExportGroup("Floor Atlas Coords")]
+    [Export] public int TileSourceId { get; set; } = 0;
+
+    [Export(PropertyHint.Range, "0,1,0.05")]
+    public float LargeFloorChance { get; set; } = 0.45f;
+
+    [Export] public Vector2I LargeFloorStartCoords { get; set; } = new(4, 0);
+    [Export] public Vector2I LargeFloorGridSize { get; set; } = new(3, 1);
+
+    [Export] public Vector2I SmallFloorStartCoords { get; set; } = new(0, 0);
+    [Export] public Vector2I SmallFloorGridSize { get; set; } = new(4, 2);
+
+    [ExportGroup("Wall Atlas Coords")]
+    [Export] public Vector2I NorthWallFaceCoords { get; set; } = new(8, 5);
+    [Export] public Vector2I WallTopCoords { get; set; } = new(8, 4);
+    [Export] public Vector2I LeftSideWallCoords { get; set; } = new(6, 7);
+    [Export] public Vector2I RightSideWallCoords { get; set; } = new(10, 7);
+    [Export] public Vector2I SouthWallCoords { get; set; } = new(8, 9);
+
+    [ExportGroup("Corner Atlas Coords")]
+    [Export] public Vector2I TopLeftCornerCoords { get; set; } = new(7, 4);
+    [Export] public Vector2I TopRightCornerCoords { get; set; } = new(9, 4);
+    [Export] public Vector2I BottomLeftWallFaceCoords { get; set; } = new(6, 9);
+    [Export] public Vector2I BottomRightWallFaceCoords { get; set; } = new(10, 9);
+
+    [ExportGroup("Obstacle / Pit Settings")]
+
+    [Export]
+    public Godot.Collections.Array<Vector2I> ObstacleAtlasCoords { get; set; } = new()
+    {
+        new(11, 1),
+        new(11, 3),
+        new(14, 0),
+        new(14, 3),
+        new(1, 5)
+    };
+
+    [Export]
+    public Godot.Collections.Array<Vector2I> ObstacleCellSizes { get; set; } = new()
+    {
+        new(2, 1),
+        new(3, 1),
+        new(1, 2),
+        new(1, 1),
+        new(2, 2)
+    };
+
+    private readonly List<(Rect2I Rect, Vector2I AtlasCoords)> _placedObstacles = new();
+
     public IReadOnlyList<Rect2I> Rooms => _rooms;
 
     private const int CellSize = 64;
@@ -99,6 +154,7 @@ public partial class DungeonGenerator : Node2D
         CreateRooms();
         CreatePits();
         CreateWalls();
+        BuildTileMap();
         CreatePitCollisions();
         PlacePlayer();
 
@@ -108,9 +164,6 @@ public partial class DungeonGenerator : Node2D
         {
             CreateEncounters();
         }
-
-        QueueRedraw();
-        GD.Print($"Generated {_rooms.Count} rooms and {_pits.Count} pits.");
     }
 
     public override void _PhysicsProcess(double delta)
@@ -338,7 +391,14 @@ public partial class DungeonGenerator : Node2D
 
     private void CreatePits()
     {
-        if (!EnablePits)
+        _placedObstacles.Clear();
+
+        int obstacleCount = Mathf.Min(
+            ObstacleAtlasCoords?.Count ?? 0,
+            ObstacleCellSizes?.Count ?? 0
+        );
+
+        if (!EnablePits || obstacleCount == 0)
         {
             return;
         }
@@ -360,8 +420,12 @@ public partial class DungeonGenerator : Node2D
             {
                 for (int attempt = 0; attempt < 40; attempt++)
                 {
-                    int width = _random.RandiRange(1, 3);
-                    int height = _random.RandiRange(1, 3);
+                    int obstacleIndex = _random.RandiRange(0, obstacleCount - 1);
+                    Vector2I size = ObstacleCellSizes[obstacleIndex];
+                    Vector2I chosenAtlas = ObstacleAtlasCoords[obstacleIndex];
+
+                    int width = size.X;
+                    int height = size.Y;
 
                     int minimumX = room.Position.X + 2;
                     int minimumY = room.Position.Y + 2;
@@ -387,6 +451,7 @@ public partial class DungeonGenerator : Node2D
                     }
 
                     _pits.Add(candidate);
+                    _placedObstacles.Add((candidate, chosenAtlas));
 
                     for (int y = candidate.Position.Y; y < candidate.End.Y; y++)
                     {
@@ -451,29 +516,6 @@ public partial class DungeonGenerator : Node2D
                 }
             }
         }
-
-        StaticBody2D walls = new()
-        {
-            Name = "Walls",
-            CollisionLayer = 1,
-            CollisionMask = 0
-        };
-
-        RectangleShape2D shape = new()
-        {
-            Size = new Vector2(CellSize, CellSize)
-        };
-
-        foreach (Vector2I cell in _wallCells)
-        {
-            walls.AddChild(new CollisionShape2D
-            {
-                Shape = shape,
-                Position = CellCenter(cell)
-            });
-        }
-
-        AddChild(walls);
     }
 
     private void CreatePitCollisions()
@@ -879,46 +921,164 @@ public partial class DungeonGenerator : Node2D
         );
     }
 
-    public override void _Draw()
+    private void BuildTileMap()
     {
-        foreach (Vector2I cell in _floorCells)
-        {
-            Color color = ((cell.X + cell.Y) & 1) == 0
-                ? new Color("#354D43")
-                : new Color("#395247");
+        PaintFloors();
+        PaintWalls();
+        PaintObstacles();
+    }
 
-            DrawRect(new Rect2(
-                new Vector2(cell.X * CellSize, cell.Y * CellSize),
-                new Vector2(CellSize, CellSize)
-            ), color);
+    private void PaintFloors()
+    {
+        if (FloorLayer == null)
+        {
+            return;
         }
+        FloorLayer.Clear();
+
+        HashSet<Vector2I> coveredByLarge = new();
+
+
+        foreach (Vector2I originCell in _floorCells)
+        {
+            if (originCell.X % 2 != 0 || originCell.Y % 2 != 0)
+            {
+                continue;
+            }
+
+            Vector2I right = originCell + Vector2I.Right;
+            Vector2I down = originCell + Vector2I.Down;
+            Vector2I diag = originCell + Vector2I.One;
+
+            bool fits2x2 = _floorCells.Contains(right) &&
+                           _floorCells.Contains(down) &&
+                           _floorCells.Contains(diag);
+
+            if (fits2x2 && _random.Randf() < LargeFloorChance)
+            {
+                FloorLayer.SetCell(originCell, TileSourceId, GetRandomLargeFloor());
+
+                coveredByLarge.Add(originCell);
+                coveredByLarge.Add(right);
+                coveredByLarge.Add(down);
+                coveredByLarge.Add(diag);
+            }
+        }
+
+        foreach (Vector2I floorCell in _floorCells)
+        {
+            if (!coveredByLarge.Contains(floorCell))
+            {
+                FloorLayer.SetCell(floorCell, TileSourceId, GetRandomSmallFloor());
+            }
+        }
+    }
+
+    private void PaintWalls()
+    {
+        if (WallLayer == null)
+        {
+            return;
+        }
+        WallLayer.Clear();
+        WallTopLayer?.Clear();
 
         foreach (Vector2I cell in _wallCells)
         {
-            DrawRect(new Rect2(
-                new Vector2(cell.X * CellSize, cell.Y * CellSize),
-                new Vector2(CellSize, CellSize)
-            ), new Color("#172B26"));
+            bool floorS = _floorCells.Contains(cell + Vector2I.Down);
+            bool floorN = _floorCells.Contains(cell + Vector2I.Up);
+            bool floorW = _floorCells.Contains(cell + Vector2I.Left);
+            bool floorE = _floorCells.Contains(cell + Vector2I.Right);
+
+            bool floorNW = _floorCells.Contains(cell + new Vector2I(-1, -1));
+            bool floorNE = _floorCells.Contains(cell + new Vector2I(1, -1));
+            bool floorSW = _floorCells.Contains(cell + new Vector2I(-1, 1));
+            bool floorSE = _floorCells.Contains(cell + new Vector2I(1, 1));
+
+            if (floorS)
+            {
+                WallLayer.SetCell(cell, TileSourceId, NorthWallFaceCoords);
+                WallTopLayer?.SetCell(cell + Vector2I.Up, TileSourceId, WallTopCoords);
+            }
+            else if (floorN && floorE && !floorW)
+            {
+                WallLayer.SetCell(cell, TileSourceId, SouthWallCoords);
+                WallTopLayer?.SetCell(cell, TileSourceId, LeftSideWallCoords);
+                WallTopLayer?.SetCell(cell + Vector2I.Up, TileSourceId, WallTopCoords);
+            }
+            else if (floorN && floorW && !floorE)
+            {
+                WallLayer.SetCell(cell, TileSourceId, SouthWallCoords);
+                WallTopLayer?.SetCell(cell, TileSourceId, RightSideWallCoords);
+                WallTopLayer?.SetCell(cell + Vector2I.Up, TileSourceId, WallTopCoords);
+            }
+            else if (floorN && !floorW && !floorE)
+            {
+                WallLayer.SetCell(cell, TileSourceId, SouthWallCoords);
+                WallTopLayer?.SetCell(cell + Vector2I.Up, TileSourceId, WallTopCoords);
+            }
+            else if (floorE && !floorW)
+            {
+                WallLayer.SetCell(cell, TileSourceId, LeftSideWallCoords);
+            }
+            else if (floorW && !floorE)
+            {
+                WallLayer.SetCell(cell, TileSourceId, RightSideWallCoords);
+            }
+            else if (floorSE)
+            {
+                WallLayer.SetCell(cell, TileSourceId, LeftSideWallCoords);
+                WallTopLayer?.SetCell(cell + Vector2I.Up, TileSourceId, TopLeftCornerCoords);
+            }
+            else if (floorSW)
+            {
+                WallLayer.SetCell(cell, TileSourceId, RightSideWallCoords);
+                WallTopLayer?.SetCell(cell + Vector2I.Up, TileSourceId, TopRightCornerCoords);
+            }
+            else if (floorNE)
+            {
+                WallLayer.SetCell(cell, TileSourceId, BottomLeftWallFaceCoords);
+            }
+            else if (floorNW)
+            {
+                WallLayer.SetCell(cell, TileSourceId, BottomRightWallFaceCoords);
+            }
         }
+    }
 
-        foreach (Rect2I pit in _pits)
+    private Vector2I GetRandomLargeFloor()
+    {
+        int maxX = Mathf.Max(1, LargeFloorGridSize.X) - 1;
+        int maxY = Mathf.Max(1, LargeFloorGridSize.Y) - 1;
+
+        int offsetX = _random.RandiRange(0, maxX) * 2;
+        int offsetY = _random.RandiRange(0, maxY) * 2;
+
+        return LargeFloorStartCoords + new Vector2I(offsetX, offsetY);
+    }
+
+    private Vector2I GetRandomSmallFloor()
+    {
+        int maxX = Mathf.Max(1, SmallFloorGridSize.X) - 1;
+        int maxY = Mathf.Max(1, SmallFloorGridSize.Y) - 1;
+
+        int offsetX = _random.RandiRange(0, maxX);
+        int offsetY = _random.RandiRange(0, maxY);
+
+        return SmallFloorStartCoords + new Vector2I(offsetX, offsetY);
+    }
+
+    private void PaintObstacles()
+    {
+        if (ObstacleLayer == null)
         {
-            Rect2 rectangle = WorldRectangle(pit);
-
-            DrawRect(rectangle, new Color("#070F16"));
-            DrawRect(rectangle.Grow(-5f), new Color("#10212D"));
-            DrawRect(rectangle, new Color("#63818A"), false, 3f);
+            return;
         }
+        ObstacleLayer.Clear();
 
-        if (_rooms.Count > 0)
+        foreach ((Rect2I rect, Vector2I atlasCoords) in _placedObstacles)
         {
-            DrawCircle(RoomCenter(_rooms[0]), 24f, new Color("#73C8EF"));
-
-            DrawCircle(
-                RoomCenter(_rooms[_rooms.Count - 1]),
-                24f,
-                new Color("#E6BD69")
-            );
+            ObstacleLayer.SetCell(rect.Position, TileSourceId, atlasCoords);
         }
     }
 }

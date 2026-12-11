@@ -2,31 +2,40 @@
 
 [ext_resource type="Script" uid="uid://fw2big824358" path="res://Scripts/Components/HealthComponent.cs" id="1_8qpuw"]
 [ext_resource type="Script" uid="uid://ccpk3u5pfg21w" path="res://Scripts/Entities/Player.cs" id="2_ygaan"]
-[ext_resource type="Texture2D" uid="uid://b5qac3myl80no" path="res://assets/sprites/icon.svg" id="3_0llf4"]
+[ext_resource type="Texture2D" uid="uid://dqox6pqtbdwt1" path="res://assets/sprites/CatCharacter.png" id="3_hp1k5"]
 [ext_resource type="Script" uid="uid://qpc64357757b" path="res://Scripts/UI/InteractableMenuZone.cs" id="4_8qpuw"]
-[ext_resource type="Texture2D" uid="uid://cs16aoa7vi7bw" path="res://assets/sprites/kkrn_icon_map_3.png" id="5_y54s7"]
 [ext_resource type="PackedScene" uid="uid://b0807275ejhvt" path="res://scenes/ui/stats_hud.tscn" id="6_0llf4"]
 [ext_resource type="PackedScene" uid="uid://dxkrwvo1vdgmf" path="res://scenes/ui/area_select.tscn" id="6_1dwe5"]
 [ext_resource type="PackedScene" uid="uid://dku6ffciby1h6" path="res://scenes/ui/upgrade_shop.tscn" id="7_ykqrv"]
 [ext_resource type="PackedScene" uid="uid://bbl3txgrhxupo" path="res://scenes/ui/shop_screen.tscn" id="8_ygaan"]
+[ext_resource type="PackedScene" uid="uid://c33lbrgyxcmdu" path="res://scenes/backgrounds/hub_background.tscn" id="10_hp1k5"]
+[ext_resource type="PackedScene" uid="uid://dptqg1amt0u0q" path="res://scenes/backgrounds/hub_signs.tscn" id="10_y54s7"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jk410"]
 radius = 32.0
-height = 64.0
+height = 120.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_htmvv"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_0llf4")
+"texture": ExtResource("3_hp1k5")
 }],
 "loop": 1,
-"name": &"Sample",
+"name": &"new_animation",
 "speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_htmvv"]
-size = Vector2(31.362808, 30.257828)
+size = Vector2(41.726494, 49.38307)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fpd3v"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5nu4a"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_liefp"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_2g4ib"]
 
 [node name="GameScreen" type="Node2D" unique_id=1348434135]
 
@@ -41,9 +50,9 @@ script = ExtResource("2_ygaan")
 shape = SubResource("CapsuleShape2D_jk410")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1936596147]
-scale = Vector2(0.5, 0.5)
+position = Vector2(-5, -2)
 sprite_frames = SubResource("SpriteFrames_htmvv")
-animation = &"Sample"
+animation = &"new_animation"
 
 [node name="AreaSelection" type="Area2D" parent="." unique_id=588325954 node_paths=PackedStringArray("_targetMenuUI", "_prompt", "_player")]
 position = Vector2(600, 330)
@@ -52,13 +61,8 @@ _targetMenuUI = NodePath("../CanvasLayer/AreaSelect")
 _prompt = NodePath("../CanvasLayer/Prompt")
 _player = NodePath("../Player")
 
-[node name="Sprite2D" type="Sprite2D" parent="AreaSelection" unique_id=2073088045]
-position = Vector2(0, -225)
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("5_y54s7")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaSelection" unique_id=1652792379]
-position = Vector2(0.9999981, -221.99997)
+position = Vector2(-1.9999924, -218.99997)
 scale = Vector2(2.715, 2.715)
 shape = SubResource("RectangleShape2D_htmvv")
 
@@ -69,13 +73,8 @@ _targetMenuUI = NodePath("../CanvasLayer/UpgradeShop")
 _prompt = NodePath("../CanvasLayer/Prompt2")
 _player = NodePath("../Player")
 
-[node name="Sprite2D" type="Sprite2D" parent="UpgradeShop" unique_id=1056478614]
-position = Vector2(501.00003, 22.49999)
-scale = Vector2(0.107499816, 0.103750035)
-texture = ExtResource("5_y54s7")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="UpgradeShop" unique_id=242794489]
-position = Vector2(500.00006, 22.000061)
+position = Vector2(487.00006, 43)
 scale = Vector2(2.715, 2.715)
 shape = SubResource("RectangleShape2D_htmvv")
 
@@ -86,13 +85,8 @@ _targetMenuUI = NodePath("../CanvasLayer/ShopScreen")
 _prompt = NodePath("../CanvasLayer/Prompt3")
 _player = NodePath("../Player")
 
-[node name="Sprite2D" type="Sprite2D" parent="Shop" unique_id=818966022]
-position = Vector2(-1125, -316)
-scale = Vector2(0.107499816, 0.103750035)
-texture = ExtResource("5_y54s7")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Shop" unique_id=389057527]
-position = Vector2(-1123.0001, -314.00003)
+position = Vector2(-1127.7125, -288.0375)
 scale = Vector2(2.715, 2.715)
 shape = SubResource("RectangleShape2D_htmvv")
 
@@ -155,6 +149,31 @@ offset_bottom = 247.216
 text = "Press E"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="HubBackground" parent="." unique_id=1987160150 instance=ExtResource("10_hp1k5")]
+z_index = -1
+metadata/_edit_lock_ = true
+
+[node name="HubSigns" parent="." unique_id=730937915 instance=ExtResource("10_y54s7")]
+
+[node name="ScreenBounds" type="StaticBody2D" parent="." unique_id=1391076252]
+
+[node name="Top" type="CollisionShape2D" parent="ScreenBounds" unique_id=911908457]
+rotation = 3.1415927
+shape = SubResource("WorldBoundaryShape2D_fpd3v")
+
+[node name="Bottom" type="CollisionShape2D" parent="ScreenBounds" unique_id=1507438343]
+position = Vector2(0, 648)
+shape = SubResource("WorldBoundaryShape2D_5nu4a")
+
+[node name="Right" type="CollisionShape2D" parent="ScreenBounds" unique_id=780802479]
+position = Vector2(1152, 0)
+rotation = -1.5707964
+shape = SubResource("WorldBoundaryShape2D_liefp")
+
+[node name="Left" type="CollisionShape2D" parent="ScreenBounds" unique_id=1282988694]
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_2g4ib")
 
 [connection signal="body_entered" from="AreaSelection" to="AreaSelection" method="OnBodyEntered"]
 [connection signal="body_exited" from="AreaSelection" to="AreaSelection" method="OnBodyExited"]

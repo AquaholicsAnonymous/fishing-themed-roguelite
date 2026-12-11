@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bm3tey6r5ofsf"]
+
+[ext_resource type="Script" uid="uid://cckihks8io8uw" path="res://Scripts/Generation/DungeonGenerator.cs" id="1_j88bj"]
+[ext_resource type="PackedScene" uid="uid://bvg108kvmvgb1" path="res://scenes/enemies/chasing_enemy.tscn" id="2_mnnmr"]
+[ext_resource type="PackedScene" uid="uid://bynrapdn8tqk2" path="res://scenes/enemies/ranged_enemy.tscn" id="3_h1e6m"]
+[ext_resource type="PackedScene" uid="uid://doahpwe067h08" path="res://scenes/enemies/jumping_enemy.tscn" id="4_ktj2e"]
+[ext_resource type="PackedScene" uid="uid://blbf0yrm64dw" path="res://scenes/world/room_barrier.tscn" id="5_8exnw"]
+[ext_resource type="TileSet" uid="uid://gsk5tocgq6nk" path="res://assets/tilesets/SewerTileset.tres" id="6_mnnmr"]
+
+[node name="DungeonGenerator" type="Node2D" unique_id=1360380779 node_paths=PackedStringArray("FloorLayer", "WallLayer", "WallTopLayer", "ObstacleLayer")]
+script = ExtResource("1_j88bj")
+RoomCount = 8
+PitRoomChance = 1.0
+ChasingEnemyScene = ExtResource("2_mnnmr")
+RangedEnemyScene = ExtResource("3_h1e6m")
+JumpingEnemyScene = ExtResource("4_ktj2e")
+BarrierScene = ExtResource("5_8exnw")
+FloorLayer = NodePath("FloorLayer")
+WallLayer = NodePath("WallLayer")
+WallTopLayer = NodePath("WallTopLayer")
+ObstacleLayer = NodePath("ObstacleLayer")
+
+[node name="FloorLayer" type="TileMapLayer" parent="." unique_id=1082450130]
+tile_set = ExtResource("6_mnnmr")
+
+[node name="WallLayer" type="TileMapLayer" parent="." unique_id=851857701]
+z_index = 1
+tile_set = ExtResource("6_mnnmr")
+
+[node name="WallTopLayer" type="TileMapLayer" parent="." unique_id=195848408]
+z_index = 5
+z_as_relative = false
+tile_set = ExtResource("6_mnnmr")
+
+[node name="ObstacleLayer" type="TileMapLayer" parent="." unique_id=495512010]
+z_index = 1
+z_as_relative = false
+tile_set = ExtResource("6_mnnmr")
